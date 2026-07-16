@@ -1,0 +1,71 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+	\begin{tikzpicture}
+		\begin{groupplot}[
+			group style={
+				group size=3 by 1,
+				horizontal sep=1.5cm,
+			},
+			width=0.38\textwidth,
+			xmode=log,
+			ymode=log,
+			xlabel={$\nu$},
+			ymin=1e-9,
+			ymax=1e-1,
+			legend style={legend columns=4},
+			ytick={1e-1,1e-3,1e-5,1e-7,1e-9},
+			]
+			\nextgroupplot[
+			title={rel.~error state\vphantom{g}},
+			]
+			\addplot+[color=colorPODML, mark=\markerPODML] table[x index=0, y index=1] {navier_stokes/ml/fom_pod_state_output_ml_vkoga/rel_errs.dat};
+			\addplot+[color=colorPODDEIMML, mark=\markerPODDEIMML] table[x index=0, y index=1] {navier_stokes/ml/pod_deim_state_output_ml_vkoga/rel_errs.dat};
+
+			\addplot+[color=colorPODML, mark=\markerPODML, dashed] table[x index=0, y index=1] {navier_stokes/ml/fom_pod_state_output_ml_nn/rel_errs.dat};
+			\addplot+[color=colorPODDEIMML, mark=\markerPODDEIMML, dashed] table[x index=0, y index=1] {navier_stokes/ml/pod_deim_state_output_ml_nn/rel_errs.dat};
+
+			\addplot+[color=colorPODDEIM, mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
+
+			\nextgroupplot[
+			legend to name=second,
+			title={rel.~error drag},
+			]
+			\addplot+[color=colorPODDEIM, mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
+			\addlegendentry{POD-DEIM model}
+
+			\addplot+[color=colorFOMML, mark=\markerFOMML] table[x index=0, y index=1] {navier_stokes/ml/fom_output_ml_vkoga/rel_errs.dat};
+			\addlegendentry{\FOMML (VKOGA)}
+			\addplot+[color=colorPODML, mark=\markerPODML] table[x index=0, y index=2] {navier_stokes/ml/fom_pod_state_output_ml_vkoga/rel_errs.dat};
+			\addlegendentry{\PODML (VKOGA)}
+			\addplot+[color=colorPODDEIMML, mark=\markerPODDEIMML] table[x index=0, y index=2] {navier_stokes/ml/pod_deim_state_output_ml_vkoga/rel_errs.dat};
+			\addlegendentry{\PODDEIMML (VKOGA)}
+
+			\addlegendimage{empty legend}\addlegendentry{}
+
+			\addplot+[color=colorFOMML, mark=\markerFOMML, dashed] table[x index=0, y index=1] {navier_stokes/ml/fom_output_ml_nn/rel_errs.dat};
+			\addlegendentry{\FOMML (DNN)}
+			\addplot+[color=colorPODML, mark=\markerPODML, dashed] table[x index=0, y index=2] {navier_stokes/ml/fom_pod_state_output_ml_nn/rel_errs.dat};
+			\addlegendentry{\PODML (DNN)}
+			\addplot+[color=colorPODDEIMML, mark=\markerPODDEIMML, dashed] table[x index=0, y index=2] {navier_stokes/ml/pod_deim_state_output_ml_nn/rel_errs.dat};
+			\addlegendentry{\PODDEIMML (DNN)}
+
+			\coordinate (c1) at (rel axis cs:0.5,0);
+
+			\nextgroupplot[
+			title={rel.~error lift\vphantom{g}},
+			]
+			\addplot+[color=colorFOMML, mark=\markerFOMML] table[x index=0, y index=2] {navier_stokes/ml/fom_output_ml_vkoga/rel_errs.dat};
+			\addplot+[color=colorPODML, mark=\markerPODML] table[x index=0, y index=3] {navier_stokes/ml/fom_pod_state_output_ml_vkoga/rel_errs.dat};
+			\addplot+[color=colorPODDEIMML, mark=\markerPODDEIMML] table[x index=0, y index=3] {navier_stokes/ml/pod_deim_state_output_ml_vkoga/rel_errs.dat};
+
+			\addplot+[color=colorFOMML, mark=\markerFOMML, dashed] table[x index=0, y index=2] {navier_stokes/ml/fom_output_ml_nn/rel_errs.dat};
+			\addplot+[color=colorPODML, mark=\markerPODML, dashed] table[x index=0, y index=3] {navier_stokes/ml/fom_pod_state_output_ml_nn/rel_errs.dat};
+			\addplot+[color=colorPODDEIMML, mark=\markerPODDEIMML, dashed] table[x index=0, y index=3] {navier_stokes/ml/pod_deim_state_output_ml_nn/rel_errs.dat};
+
+			\addplot+[color=colorPODDEIM, mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
+		\end{groupplot}
+		\node at ($(c1)-(0,1.5)$) {\pgfplotslegendfromname{second}};
+	\end{tikzpicture}
+\end{document}

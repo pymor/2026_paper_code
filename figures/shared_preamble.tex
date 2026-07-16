@@ -1,0 +1,34 @@
+\usepackage[abspath]{currfile}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amsopn}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{xspace}
+
+% Table/figure packages (used by both figures and paper body)
+\usepackage{subcaption}
+\usepackage{makecell}
+\renewcommand{\cellalign}{cl}
+\renewcommand{\theadalign}{cl}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{ifthen}
+
+% Shared math macros (used by both figures and paper body)
+\newcommand{\Params}{\mathcal{P}}
+
+% Shared model-class names (used by both figures and paper body)
+\newcommand{\FOMML}{\texttt{FOM-ML}\xspace}
+\newcommand{\PODML}{\texttt{POD-ML}\xspace}
+\newcommand{\PODDEIMML}{\texttt{POD-DEIM-ML}\xspace}
+
+% Shared Navier-Stokes relative-error macros (used by both figures and paper body)
+\newcommand{\NSRelErrState}{e_{\text{state}}^{\text{rel}}}
+\newcommand{\NSRelErrDrag}{e_{\text{drag}}^{\text{rel}}}
+\newcommand{\NSRelErrLift}{e_{\text{lift}}^{\text{rel}}}
+\newcommand{\NSRelErrMaxState}{e_{\text{state}}^{\text{rel},\infty}}
+\newcommand{\NSRelErrMaxDrag}{e_{\text{drag}}^{\text{rel},\infty}}
+\newcommand{\NSRelErrMaxLift}{e_{\text{lift}}^{\text{rel},\infty}}

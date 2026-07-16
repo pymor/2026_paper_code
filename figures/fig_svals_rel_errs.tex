@@ -1,0 +1,101 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+    \begin{tikzpicture}
+        \begin{groupplot}[
+               group style={
+                   group size=2 by 2,
+                   horizontal sep=1.5cm,
+                   vertical sep=2.0cm,
+               },
+               width=0.5\textwidth,
+               ymode=log,
+           ]
+           \nextgroupplot[
+               legend to name=first,
+               legend style={legend columns=10},
+               title={POD singular values},
+               xlabel=$n$,
+           ]
+           \addlegendimage{empty legend}
+           \addlegendentry{$|\mathcal{S}_{train}|=$}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/svals.dat};
+           \addlegendentry{2}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/svals.dat};
+           \addlegendentry{3}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/svals.dat};
+           \addlegendentry{4}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/svals.dat};
+           \addlegendentry{5}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/svals.dat};
+           \addlegendentry{6}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/svals.dat};
+           \addlegendentry{7}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/svals.dat};
+           \addlegendentry{8}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/svals.dat};
+           \addlegendentry{9}
+           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/svals.dat};
+           \addlegendentry{10}
+           \coordinate (c1) at (rel axis cs:0,1);
+           \nextgroupplot[
+               % legend to name=first,
+               % legend style={legend columns=10},
+               title={$\NSRelErrState(\nu)$},
+               xmode=log,
+               xlabel=$\nu$,
+               % legend pos={north west},
+           ]
+           % \pgfplotsset{cycle list shift=1}
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/rel_errs.dat};
+           \nextgroupplot[
+               % legend to name=first,
+               % legend style={legend columns=10},
+               title={$\NSRelErrDrag(\nu)$},
+               xmode=log,
+               xlabel=$\nu$,
+               % legend pos={north west},
+           ]
+           % \pgfplotsset{cycle list shift=1}
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/rel_errs.dat};
+           \nextgroupplot[
+               % legend to name=first,
+               % legend style={legend columns=10},
+               title={$\NSRelErrLift(\nu)$},
+               xmode=log,
+               xlabel=$\nu$,
+               % legend pos={north west},
+           ]
+           % \pgfplotsset{cycle list shift=1}
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/rel_errs.dat};
+           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/rel_errs.dat};
+           \coordinate (c2) at (rel axis cs:1,1);
+        \end{groupplot}
+        \coordinate (c3) at ($(c1)!.5!(c2)$);
+        \node[below] at (c3 |- current bounding box.south) {\pgfplotslegendfromname{first}};
+   \end{tikzpicture}
+\end{document}

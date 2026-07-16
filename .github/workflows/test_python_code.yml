@@ -1,0 +1,159 @@
+---
+name: Run Python Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+  pull-requests: write  # required for mshick/add-pr-comment
+
+concurrency:
+  group: test_python_code_${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  run_natively:
+    name: 🛠 (natively)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25  # something is off if we need more than this
+    defaults:
+      run:
+        shell: bash -elo pipefail {0}
+    env:
+      # Some GitHub Actions runners (Azure VMs) expose an InfiniBand/MANA network
+      # device that UCX tries to use but cannot.  Restrict UCX to TCP to
+      # prevent MPI_Init from aborting with "Operation not supported".
+      UCX_TLS: tcp,self,sm
+    steps:
+    - name: Checkout
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+
+    - name: Setup
+      run: bash 00_setup.bash
+
+    - name: Run Python Tests
+      run: |-
+        source 01_activate_env.bash
+        pytest -v
+
+    - name: Store actual results as expected ones (on test failure)
+      if: failure()
+      run: |
+        rm -rf tests/expected_output
+        bash tests/update_expected_output_from_actual_output.bash
+
+    - name: Upload actual results (on failure)
+      if: ${{ failure() && !env.ACT }}  # skip during local actions testing
+      id: upload_on_failure
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+      with:
+        name: actual_results_natively
+        path: tests/expected_output/
+        if-no-files-found: error
+
+    - name: Report test failures
+      if: ${{ always() && !env.ACT }}  # skip during local actions testing
+      uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59  # v3
+      with:
+        message-id: test_python_code_natively
+        refresh-message-position: true
+        message-failure: |-
+          Python Tests (🛠 [native execution](https://github.com/pymor/2026_paper_code/blob/${{ github.head_ref || github.ref_name }}/GETTING_STARTED.md) mode) failed in [test_python_code.yml](https://github.com/pymor/2026_paper_code/blob/${{ github.head_ref || github.ref_name }}/.github/workflows/test_python_code.yml) workflow, see [runs/${{ github.run_id }}](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})!
+          See [tests/README.md](https://github.com/pymor/2026_paper_code/blob/${{ github.head_ref || github.ref_name }}/tests/README.md) on how to update expected results.
+
+          Downloaded [actual_results_natively.zip from this run](${{ steps.upload_on_failure.outputs.artifact-url }}) as `/tmp/actual_results_natively.zip` and execute the following to inspect locally:
+          ```bash
+          cd tests/expected_output/
+          unzip -o /tmp/actual_results_natively.zip
+          cd -
+          pytest -v
+          ```
+        delete-on-status: success
+
+  run_dockerised:
+    name: 🐳 (dockerised)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25  # something is off if we need more than this
+    defaults:
+      run:
+        shell: bash -elo pipefail {0}
+    env:
+      # Some GitHub Actions runners (Azure VMs) expose an InfiniBand/MANA network
+      # device that UCX tries to use but cannot.  Restrict UCX to TCP to
+      # prevent MPI_Init from aborting with "Operation not supported".
+      UCX_TLS: tcp,self,sm
+      COMPOSE_FILE: docker/docker-compose.yml
+    steps:
+    - name: Checkout
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+      with:
+        fetch-depth: 0
+
+    - name: Log in to GHCR
+      uses: docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee  # v4.2.0
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Detect Docker-related changes
+      id: detect
+      # Ensure to keep this in sync with the `path` field in the docker-publish.yml
+      run: |
+        if git diff --name-only origin/main -- \
+            docker/Dockerfile conda-linux-64.lock 00_setup.bash \
+          | grep -q .; then
+          echo "docker_changed=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "docker_changed=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Pull image (Docker setup unchanged)
+      if: steps.detect.outputs.docker_changed == 'false'
+      run: docker compose pull dev
+
+    - name: Build image (Docker setup changed)
+      if: steps.detect.outputs.docker_changed == 'true'
+      run: docker compose build dev
+
+    - name: Run Python Tests
+      run: docker compose run --rm dev pytest -v
+
+    - name: Store actual results as expected ones (on test failure)
+      if: failure()
+      run: |
+        rm -rf tests/expected_output
+        bash tests/update_expected_output_from_actual_output.bash
+
+    - name: Upload actual results (on failure)
+      if: ${{ failure() && !env.ACT }}  # skip during local actions testing
+      id: upload_on_failure
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+      with:
+        name: actual_results_dockerised
+        path: tests/expected_output/
+        if-no-files-found: error
+
+    - name: Report test failures
+      if: ${{ always() && !env.ACT }}  # skip during local actions testing
+      uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59  # v3
+      with:
+        message-id: test_python_code_dockerised
+        refresh-message-position: true
+        message-failure: |-
+          Python Tests (🐳 [dockerised execution](https://github.com/pymor/2026_paper_code/blob/${{ github.head_ref || github.ref_name }}/GETTING_STARTED.md) mode) failed in [test_python_code.yml](https://github.com/pymor/2026_paper_code/blob/${{ github.head_ref || github.ref_name }}/.github/workflows/test_python_code.yml) workflow, see [runs/${{ github.run_id }}](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})!
+          See [tests/README.md](https://github.com/pymor/2026_paper_code/blob/${{ github.head_ref || github.ref_name }}/tests/README.md) on how to update expected results.
+
+          Downloaded [actual_results_dockerised.zip from this run](${{ steps.upload_on_failure.outputs.artifact-url }}) as `/tmp/actual_results_dockerised.zip` and execute the following to inspect locally:
+          ```bash
+          cd tests/expected_output/
+          unzip -o /tmp/actual_results_dockerised.zip
+          cd -
+          CI=1 docker compose -f docker/docker-compose.yml run --rm dev pytest -v
+          ```
+        delete-on-status: success

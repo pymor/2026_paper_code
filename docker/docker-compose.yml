@@ -1,0 +1,13 @@
+---
+services:
+  dev:
+    image: ghcr.io/pymor/2026_paper_code:latest
+    hostname: 2026_paper_code_docker
+    environment:
+    - CI=${CI:-0}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+    - ..:/data
+    working_dir: /data

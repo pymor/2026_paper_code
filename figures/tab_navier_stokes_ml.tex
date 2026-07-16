@@ -1,0 +1,78 @@
+\documentclass[sn-mathphys-num]{sn-jnl}
+\input{figures_preamble}
+\usepackage[active,tightpage]{preview}
+\setlength\PreviewBorder{0pt}
+
+\newcommand{\ReadMLResults}[2]{%
+	{%
+		\input{#2}%
+		\expandafter\xdef\csname NumTraining#1\endcsname{\NumTraining}%
+		\expandafter\xdef\csname MaxErrU#1\endcsname{\MaxErrU}%
+		\expandafter\xdef\csname MaxErrDrag#1\endcsname{\MaxErrDrag}%
+		\expandafter\xdef\csname MaxErrLift#1\endcsname{\MaxErrLift}%
+		\expandafter\xdef\csname MedianTimeSnapshots#1\endcsname{\TimeSnapshots}%
+		\expandafter\xdef\csname MedianTimeReduction#1\endcsname{\TimeReduction}%
+		\expandafter\xdef\csname MedianTimeTraining#1\endcsname{\TimeTraining}%
+		\expandafter\xdef\csname MedianTimeFOM#1\endcsname{\MedianTimeFOM}%
+		\expandafter\xdef\csname MedianTimeROM#1\endcsname{\MedianTimeROM}%
+		\expandafter\xdef\csname MedianTimeSpeedup#1\endcsname{\MedianTimeSpeedup}%
+	}%
+}
+\ReadMLResults{FOMMLVKOGA}{\outputdir/navier_stokes/ml/fom_output_ml_vkoga/results.tex}
+\ReadMLResults{FOMMLNN}{\outputdir/navier_stokes/ml/fom_output_ml_nn/results.tex}
+\ReadMLResults{FOMMLGPR}{\outputdir/navier_stokes/ml/fom_output_ml_gpr/results.tex}
+\ReadMLResults{FOMPODVKOGA}{\outputdir/navier_stokes/ml/fom_pod_state_output_ml_vkoga/results.tex}
+\ReadMLResults{FOMPODNN}{\outputdir/navier_stokes/ml/fom_pod_state_output_ml_nn/results.tex}
+\ReadMLResults{FOMPODGPR}{\outputdir/navier_stokes/ml/fom_pod_state_output_ml_gpr/results.tex}
+\ReadMLResults{PODDEIMVKOGA}{\outputdir/navier_stokes/ml/pod_deim_state_output_ml_vkoga/results.tex}
+\ReadMLResults{PODDEIMNN}{\outputdir/navier_stokes/ml/pod_deim_state_output_ml_nn/results.tex}
+\ReadMLResults{PODDEIMGPR}{\outputdir/navier_stokes/ml/pod_deim_state_output_ml_gpr/results.tex}
+\newcommand{\MLResultsRow}[1]{%
+	\csname #1FOMMLVKOGA\endcsname &
+	\csname #1FOMMLNN\endcsname &
+	\csname #1FOMMLGPR\endcsname &
+	\csname #1FOMPODVKOGA\endcsname &
+	\csname #1FOMPODNN\endcsname &
+	\csname #1FOMPODGPR\endcsname &
+	\csname #1PODDEIMVKOGA\endcsname &
+	\csname #1PODDEIMNN\endcsname &
+	\csname #1PODDEIMGPR\endcsname
+}
+\newcommand{\MLResultsRowSec}[1]{%
+	 \ifthenelse{\equal{\csname #1FOMMLVKOGA\endcsname}{0}}{$\ll1$s}{\csname #1FOMMLVKOGA\endcsname \ifthenelse{\equal{\csname #1FOMMLVKOGA\endcsname}{\string -}}{}{s}} &
+	\csname #1FOMMLNN\endcsname \ifthenelse{\equal{\csname #1FOMMLNN\endcsname}{\string -}}{}{s} &
+	\csname #1FOMMLGPR\endcsname \ifthenelse{\equal{\csname #1FOMMLGPR\endcsname}{\string -}}{}{s} &
+	\csname #1FOMPODVKOGA\endcsname \ifthenelse{\equal{\csname #1FOMPODVKOGA\endcsname}{\string -}}{}{s} &
+	\csname #1FOMPODNN\endcsname \ifthenelse{\equal{\csname #1FOMPODNN\endcsname}{\string -}}{}{s} &
+	\csname #1FOMPODGPR\endcsname \ifthenelse{\equal{\csname #1FOMPODGPR\endcsname}{\string -}}{}{s} &
+	\csname #1PODDEIMVKOGA\endcsname \ifthenelse{\equal{\csname #1PODDEIMVKOGA\endcsname}{\string -}}{}{s} &
+	\csname #1PODDEIMNN\endcsname \ifthenelse{\equal{\csname #1PODDEIMNN\endcsname}{\string -}}{}{s} &
+	\csname #1PODDEIMGPR\endcsname \ifthenelse{\equal{\csname #1PODDEIMGPR\endcsname}{\string -}}{}{s}
+}
+
+\begin{document}
+\begin{preview}
+	\resizebox{\columnwidth}{!}{%
+		\begin{tabular}{ll||rrr|rrr|rrr}
+			\toprule
+			\multicolumn{2}{l||}{Scenario:} & \multicolumn{3}{c|}{\FOMML} & \multicolumn{3}{c|}{\PODML} & \multicolumn{3}{c}{\PODDEIMML} \\
+			\multicolumn{2}{l||}{Machine learning method:} & VKOGA & DNN & GPR & VKOGA & DNN & GPR & VKOGA & DNN & GPR \\
+			\midrule\midrule
+			\multicolumn{2}{l||}{Number of training points:} & \MLResultsRow{NumTraining}\\
+			\midrule
+			\multirow{3}{*}{\rotatebox{90}{\parbox[c]{1cm}{\centering Max. relative errors}}} & State: &\MLResultsRow{MaxErrU}\\
+			& Drag: & \MLResultsRow{MaxErrDrag}\\
+			& Lift: & \MLResultsRow{MaxErrLift}\\
+			\midrule
+			\multirow{6}{*}{\rotatebox{90}{\parbox[c]{2cm}{\centering Timings}}}
+			& Reduction: & \MLResultsRowSec{MedianTimeReduction}\\
+            & Snapshot generation: & \MLResultsRowSec{MedianTimeSnapshots}\\
+			& Training: & \MLResultsRowSec{MedianTimeTraining}\\
+			& FOM simulation: & \MLResultsRowSec{MedianTimeFOM}\\
+			& ROM simulation: & \MLResultsRowSec{MedianTimeROM}\\
+			& Speedup: & \MLResultsRow{MedianTimeSpeedup}\\
+			\botrule
+		\end{tabular}
+	}
+\end{preview}
+\end{document}

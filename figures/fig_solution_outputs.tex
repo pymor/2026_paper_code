@@ -1,0 +1,109 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+    \begin{tikzpicture}
+        \begin{groupplot}[
+               group style={
+                   group size=4 by 2,
+                   horizontal sep=1.0cm,
+                   vertical sep=1.0cm,
+               },
+               % width=0.5\textwidth,
+               width=0.35\textwidth,
+           ]
+           \nextgroupplot[
+               % legend to name=first,
+               % legend style={legend columns=10},
+               ylabel={drag},
+               ylabel shift=1mm,
+               title={$\nu=10^{-3}$},
+           ]
+           \addplot[colorDrag, mark=] table[x index=0, y index=1]{navier_stokes/solutions/drag.dat};
+           % \coordinate (c1) at (rel axis cs:0,1);
+           \nextgroupplot[
+               title={$\nu=10^{-2}$},
+           ]
+           \addplot[colorDrag, mark=] table[x index=0, y index=2]{navier_stokes/solutions/drag.dat};
+           \nextgroupplot[
+               title={$\nu=10^{-1}$},
+           ]
+           \addplot[colorDrag, mark=] table[x index=0, y index=3]{navier_stokes/solutions/drag.dat};
+           \nextgroupplot[
+               title={$\nu=10^0$},
+           ]
+           \addplot[colorDrag, mark=] table[x index=0, y index=4]{navier_stokes/solutions/drag.dat};
+           \nextgroupplot[
+               ylabel={lift},
+               ylabel shift =-3.5mm,
+               xlabel=$t$,
+           ]
+           \addplot[colorLift, mark=] table[x index=0, y index=1]{navier_stokes/solutions/lift.dat};
+           % \coordinate (c2) at (rel axis cs:1,1);
+           \nextgroupplot[
+               xlabel=$t$,
+           ]
+           \addplot[colorLift, mark=] table[x index=0, y index=2]{navier_stokes/solutions/lift.dat};
+           \nextgroupplot[
+               xlabel=$t$,
+           ]
+           \addplot[colorLift, mark=] table[x index=0, y index=3]{navier_stokes/solutions/lift.dat};
+           \nextgroupplot[
+               xlabel=$t$,
+           ]
+           \addplot[colorLift, mark=] table[x index=0, y index=4]{navier_stokes/solutions/lift.dat};
+        \end{groupplot}
+        % \coordinate (c3) at ($(c1)!.5!(c2)$);
+        % \node[below] at (c3 |- current bounding box.south) {\pgfplotslegendfromname{first}};
+   \end{tikzpicture}
+   %  \begin{tikzpicture}
+   %      \begin{groupplot}[
+   %             group style={
+   %                 group size=2 by 4,
+   %                 horizontal sep=1.5cm,
+   %                 vertical sep=1.7cm,
+   %             },
+   %             width=0.5\textwidth,
+   %             xlabel=$t$,
+   %         ]
+   %         \nextgroupplot[
+   %             % legend to name=first,
+   %             % legend style={legend columns=10},
+   %             title={drag, $\nu=0.001$},
+   %         ]
+   %         \addplot[colorDrag, mark=] table[x index=0, y index=1]{navier_stokes/solutions/drag.dat};
+   %         % \coordinate (c1) at (rel axis cs:0,1);
+   %         \nextgroupplot[
+   %             title={lift, $\nu=0.001$},
+   %         ]
+   %         \addplot[colorLift, mark=] table[x index=0, y index=1]{navier_stokes/solutions/lift.dat};
+   %         % \coordinate (c2) at (rel axis cs:1,1);
+   %         \nextgroupplot[
+   %             title={drag, $\nu=0.01$},
+   %         ]
+   %         \addplot[colorDrag, mark=] table[x index=0, y index=2]{navier_stokes/solutions/drag.dat};
+   %         \nextgroupplot[
+   %             title={lift, $\nu=0.01$},
+   %         ]
+   %         \addplot[colorLift, mark=] table[x index=0, y index=2]{navier_stokes/solutions/lift.dat};
+   %         \nextgroupplot[
+   %             title={drag, $\nu=0.1$},
+   %         ]
+   %         \addplot[colorDrag, mark=] table[x index=0, y index=3]{navier_stokes/solutions/drag.dat};
+   %         \nextgroupplot[
+   %             title={lift, $\nu=0.1$},
+   %         ]
+   %         \addplot[colorLift, mark=] table[x index=0, y index=3]{navier_stokes/solutions/lift.dat};
+   %         \nextgroupplot[
+   %             title={drag, $\nu=1$},
+   %         ]
+   %         \addplot[colorDrag, mark=] table[x index=0, y index=4]{navier_stokes/solutions/drag.dat};
+   %         \nextgroupplot[
+   %             title={lift, $\nu=1$},
+   %         ]
+   %         \addplot[colorLift, mark=] table[x index=0, y index=4]{navier_stokes/solutions/lift.dat};
+   %      \end{groupplot}
+   %      % \coordinate (c3) at ($(c1)!.5!(c2)$);
+   %      % \node[below] at (c3 |- current bounding box.south) {\pgfplotslegendfromname{first}};
+   % \end{tikzpicture}
+\end{document}

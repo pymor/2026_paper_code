@@ -1,0 +1,20 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+\begin{tikzpicture}
+    \begin{loglogaxis}[
+            xlabel={Frequency [rad]},
+            ylabel={Magnitude},
+            grid,
+            legend pos=outer north east,
+        ]
+        \addplot[mplC0, no marks] table[x=w, y=loe]{msd_chain/data-driven/err.dat};
+        \addlegendentry{Loewner}
+        \addplot[mplC1, no marks] table[x=w, y=aaa]{msd_chain/data-driven/err.dat};
+        \addlegendentry{AAA}
+        \addplot[mplC2, no marks] table[x=w, y=era]{msd_chain/data-driven/err.dat};
+        \addlegendentry{ERA}
+    \end{loglogaxis}
+\end{tikzpicture}
+\end{document}

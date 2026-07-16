@@ -1,0 +1,169 @@
+# Data-Driven Model Order Reduction with pyMOR (companion code)
+
+This repository contains the companion code to the publication
+
+```text
+Data-Driven Model Order Reduction with pyMOR (2026)
+```
+
+by
+
+- Hendrik Kleikamp (<https://orcid.org/0000-0003-1264-5941>)
+- Petar Mlinarić (<https://orcid.org/0000-0002-9437-7698>)
+- Stephan Rave (<https://orcid.org/0000-0003-0439-7212>)
+- Felix Schindler (<https://orcid.org/0000-0003-1582-7118>)
+
+## Reproducing results from the paper
+
+### Generating the figures and tables
+
+Compiling the LaTeX files in [figures/](figures/) will take the current [output/](output/) data into account and generate PDF files.
+This repository already contains the reference PDFs generated for the publication.
+
+Re-compiling the LaTeX files will re-generate similar PDFs.
+After [getting started](#getting-started) (and optionally [running the code](#running-the-code)), run
+
+```bash
+source 01_activate_env.bash
+bash 03_generate_figures_from_output.bash
+```
+
+to re-generate new [figures/](figures/) PDFs.
+
+### Running the code
+
+Running the Python scripts in [code/](code/) will generate the [output/](output/) data.
+This repository already contains the reference data generated for the publication.
+
+Re-running the script will re-generate similar data, though timings and speedup may differ.
+After [getting started](#getting-started), run
+
+```bash
+source 01_activate_env.bash
+bash 02_generate_output_from_code.bash
+```
+
+to re-generate new [output/](output/) data.
+
+> Note, that this requires a significant amount of time and memory!
+
+## Getting started
+
+We support two setups:
+
+- [**native execution**](#native-execution) runs the code on the machine as-is
+
+- [**dockerised execution**](#dockerised-execution) runs the code inside a fixed docker environment
+
+Both require this repository to be checked out:
+
+```bash
+git clone https://github.com/pymor/2026_paper_code.git
+```
+
+### Native Execution
+
+This requires an x86_64 system with a [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell and [`curl`](https://curl.se/) (or [`wget`](https://en.wikipedia.org/wiki/Wget)).
+
+#### Initial Setup
+
+With bash and curl present, execute:
+
+```bash
+cd 2026_paper_code
+bash 00_setup.bash
+```
+
+This downloads Miniforge, installs it locally, creates the conda environment from the
+lockfile, and verifies all imports. While this is enough to [run the code](#running-the-code),
+you will also need `latexmk`, `texlive-fonts-recommended`, `texlive-latex-extra`,
+`texlive-luatex`, `texlive-pictures` to [generate the figures and tables](#generating-the-figures-and-tables)
+(these are package names to `sudo apt-get install -y --no-install-recommends` on Debian-based systems,
+see also [our Dockerfile](docker/Dockerfile)).
+
+#### Quick Sanity Checks
+
+We ship tests which execute the code on a simplified setup and compare the output against expected results.
+See [tests/README.md](tests/README.md) for more information.
+Execute
+
+```bash
+cd 2026_paper_code
+pytest -v
+```
+
+#### Subsequent Sessions
+
+Each time you open a new shell:
+
+```bash
+cd 2026_paper_code
+source 01_activate_env.bash
+```
+
+### Dockerised Execution
+
+This requires an x86_64 system with [rootless Docker](https://docs.docker.com/engine/security/rootless/) or [rootless Podman](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md) installed and configured.
+See [docker/README.md](docker/README.md) for more information.
+
+#### Initial Setup
+
+With rootless docker or podman, execute
+
+```bash
+cd 2026_paper_code
+docker compose -f docker/docker-compose.yml build
+```
+
+to build the image locally, or
+
+```bash
+cd 2026_paper_code
+docker compose -f docker/docker-compose.yml pull
+```
+
+to instead pull the latest image.
+
+#### Quick Sanity Checks
+
+We ship tests which execute the code on a simplified setup and compare the output against expected results.
+See [tests/README.md](tests/README.md) for more information.
+Execute
+
+```bash
+cd 2026_paper_code
+docker compose -f docker/docker-compose.yml run --rm dev pytest -v
+```
+
+#### Subsequent Sessions
+
+Prepend all `COMMAND`s with:
+
+```bash
+docker compose -f docker/docker-compose.yml run --rm dev COMMAND
+```
+
+This will mount the projects directory inside the container, source the env and run `COMMAND`.
+Sourcing the `01_activate_env.bash` is thus _not_ required in this execution mode.
+
+## License
+
+Different parts of this repository are released under different licenses,
+appropriate to the type of content:
+
+| Content                                             | License        | File                               |
+| --------------------------------------------------- | -------------- | ---------------------------------- |
+| [code/](code/) — Python source code                 | BSD-2-Clause   | [code/LICENSE](code/LICENSE)       |
+| [output/](output/) — computed numerical results     | CC0-1.0        | [output/LICENSE](output/LICENSE)   |
+| [figures/](figures/) — LaTeX figures, plots, tables | CC-BY-4.0      | [figures/LICENSE](figures/LICENSE) |
+
+Everything else — the repository infrastructure such as the top-level Bash
+scripts (`*.bash`), the Docker setup ([docker/](docker/)), the GitHub Actions
+workflows ([.github/](.github/)), the test suite ([tests/](tests/)) and the
+configuration/lock files — is released under the **MIT License**; see the
+top-level [LICENSE](LICENSE).
+
+The `code/` license matches that of [pyMOR](https://github.com/pymor/pymor),
+on which this code builds. Some files under `figures/` are third-party logos or
+publisher-provided typesetting resources that are **not** covered by CC-BY-4.0;
+see [figures/LICENSE](figures/LICENSE) for details.

@@ -1,0 +1,13 @@
+---
+dirs:
+- .
+fileExtensions:
+- md
+useGitIgnore: true
+ignorePatterns:
+- pattern: '^mailto:'
+- pattern: '^meta/index'
+- pattern: '^https://github\.com/pymor/2025_pymor_paper/.*'  # Site not publicly available
+- pattern: '^https://github\.com/pymor/2026_paper_code.*'  # Site not publicly available
+timeout: 10000
+retryCount: 3

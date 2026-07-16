@@ -1,0 +1,14 @@
+{
+    // https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+    "config": {
+        "default": true,
+        // Allow duplicate headings in different sections
+        "no-duplicate-heading": {
+            "siblings_only": true
+        },
+        // Allow inline HTML (needed for some sphinx/myst constructs)
+        "no-inline-html": false,
+        // Allow longer lines (code blocks, links)
+        "line-length": false
+    }
+}

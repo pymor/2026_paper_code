@@ -1,0 +1,30 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+\usetikzlibrary{positioning}
+
+\begin{document}
+	\begin{tikzpicture}
+		\node[node_hapod] (root) {$\operatorname{POD}(Y_1\cdot\Sigma_1\cup\cdots\cup Y_{n_\textnormal{train}}\cdot\Sigma_{n_\textnormal{train}})$};
+
+		\node[node_hapod, below=of root, anchor=north east, align=center, xshift=-3cm] (child-mu1) {Subtree for~$\mu_1$:\\$Y_1,\Sigma_1=\operatorname{POD}(Z_1^{(1)}\cdot\Sigma_1^{(1)}\cup\cdots\cup Z_1^{(n_\textnormal{slices})}\cdot\Sigma_1^{(n_\textnormal{slices})})$};
+		\draw[arrow] (child-mu1) -- (root.south west);
+		\node[node_hapod, below=of child-mu1, xshift=-1cm, anchor=north east] (child-mu1-1) {$Z_1^{(1)},\Sigma_1^{(1)}=\operatorname{POD}(X_{1}(\mu_1))$};
+		\node[below=of child-mu1] (child-mu1-2) {$\vphantom{A}\cdots$};
+		\node[node_hapod, below=of child-mu1, xshift=1cm, anchor=north west] (child-mu1-3) {$Z_1^{(n_\textnormal{slices})},\Sigma_1^{(n_\textnormal{slices})}=\operatorname{POD}(X_{n_\textnormal{slices}}(\mu_1))$};
+		\draw[arrow] (child-mu1-1) -- (child-mu1);
+		\draw[arrow] (child-mu1-2) -- (child-mu1);
+		\draw[arrow] (child-mu1-3) -- (child-mu1);
+
+		\node[minimum height=1cm, below=of root, align=center] (child-dots) {$\vphantom{A}\cdots$};
+		\draw[arrow] (child-dots) -- (root.south);
+
+		\node[node_hapod, below=of root, anchor=north west, align=center, xshift=3cm] (child-muslices) {Subtree for~$\mu_{n_\textnormal{train}}$:\\$Y_{n_\textnormal{train}},\Sigma_{n_\textnormal{train}}=\operatorname{POD}(Z_{n_\textnormal{train}}^{(1)}\cdot\Sigma_{n_\textnormal{train}}^{(1)}\cup\cdots\cup Z_{n_\textnormal{train}}^{(n_\textnormal{slices})}\cdot\Sigma_{n_\textnormal{train}}^{(n_\textnormal{slices})})$};
+		\draw[arrow] (child-muslices) -- (root.south east);
+		\node[node_hapod, below=of child-muslices, xshift=-1cm, anchor=north east] (child-muslices-1) {$Z_{n_\textnormal{train}}^{(1)},\Sigma_{n_\textnormal{train}}^{(1)}=\operatorname{POD}(X_{1}(\mu_{n_\textnormal{train}}))$};
+		\node[below=of child-muslices] (child-muslices-2) {$\vphantom{A}\cdots$};
+		\node[node_hapod, below=of child-muslices, xshift=1cm, anchor=north west] (child-muslices-3) {$Z_{n_\textnormal{train}}^{(n_\textnormal{slices})},\Sigma_{n_\textnormal{train}}^{(n_\textnormal{slices})}=\operatorname{POD}(X_{n_\textnormal{slices}}(\mu_{n_\textnormal{train}}))$};
+		\draw[arrow] (child-muslices-1) -- (child-muslices);
+		\draw[arrow] (child-muslices-2) -- (child-muslices);
+		\draw[arrow] (child-muslices-3) -- (child-muslices);
+	\end{tikzpicture}
+\end{document}

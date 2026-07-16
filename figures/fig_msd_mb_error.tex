@@ -1,0 +1,46 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+\begin{tikzpicture}
+        \begin{groupplot}[
+                group style={
+                    group size=2 by 1,
+                    horizontal sep=12ex,
+                    vertical sep=2ex,
+                },
+                width=20em,
+                height=18em,
+                ymode=log,
+            ]
+        \nextgroupplot[
+            xlabel={Reduced order},
+            ylabel={Relative $\mathcal{H}_\infty$ error},
+            grid,
+            legend columns=-1,
+            legend style={
+                at={(1.1, 1.05)},
+                anchor=south,
+            },
+        ]
+        \addplot[mplC0, mark=o] table[x=r, y=bt]{msd_chain/model-based/errors_hinf.dat};
+        \addlegendentry{BT}
+        \addplot[mplC1, mark=x, mark size=3] table[x=r, y=irka]{msd_chain/model-based/errors_hinf.dat};
+        \addlegendentry{IRKA}
+        \addplot[mplC2, mark=square] table[x=r, y=so]{msd_chain/model-based/errors_hinf_sobtp2.dat};
+        \addlegendentry{SOBTp}
+        \addplot[mplC3, mark=diamond] table[x=r, y=ph]{msd_chain/model-based/errors_hinf.dat};
+        \addlegendentry{PH-IRKA}
+
+        \nextgroupplot[
+            xlabel={Reduced order},
+            ylabel={Relative $\mathcal{H}_2$ error},
+            grid,
+        ]
+        \addplot[mplC0, mark=o] table[x=r, y=bt]{msd_chain/model-based/errors_h2.dat};
+        \addplot[mplC1, mark=x, mark size=3] table[x=r, y=irka]{msd_chain/model-based/errors_h2.dat};
+        \addplot[mplC2, mark=square] table[x=r, y=so]{msd_chain/model-based/errors_h2_sobtp2.dat};
+        \addplot[mplC3, mark=diamond] table[x=r, y=ph]{msd_chain/model-based/errors_h2.dat};
+        \end{groupplot}
+\end{tikzpicture}
+\end{document}

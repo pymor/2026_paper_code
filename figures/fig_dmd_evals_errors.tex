@@ -1,0 +1,40 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+    \begin{tikzpicture}
+		\begin{groupplot}[
+			group style={
+				group size=2 by 1,
+				horizontal sep=2cm,
+				vertical sep=1.7cm,
+			},
+			width=0.5\textwidth,
+			]
+			\nextgroupplot[xlabel={$\Re(\lambda_j)$},
+						   ylabel={$\Im(\lambda_j)$},
+						   grid=both, xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=4},
+						   scaled y ticks=false,
+						   yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+						   ytick={-0.08,-0.06,-0.04,-0.02,0,0.02,0.04,0.06,0.08},
+						   legend style={at={(0.5,-0.3)}, anchor=north},
+						   legend columns=2]
+				\addplot+[only marks, mark=x, mark size=3pt] table {navier_stokes/dmd/discrete_time_evals.dat};
+				\addlegendentry{DMD eigenvalues}
+				\addplot+[no marks, samples=100, domain=-0.08:0.08] ({cos(deg(x))}, {sin(deg(x))});
+				\addlegendentry{Unit circle}
+
+			\nextgroupplot[xlabel={$N$},
+						   ylabel={rel.~error},
+						   ymode=log,
+						   legend style={at={(0.5,-0.3)}, anchor=north},
+						   legend columns=3]
+				\addplot[no marks, colorState] table[x=num_modes, y=state_rel_error] {navier_stokes/dmd/dmd_mode_errors.dat};
+				\addlegendentry{state}
+				\addplot[no marks, colorDrag] table[x=num_modes, y=drag_rel_error] {navier_stokes/dmd/dmd_mode_errors.dat};
+				\addlegendentry{drag}
+				\addplot[no marks, colorLift] table[x=num_modes, y=lift_rel_error] {navier_stokes/dmd/dmd_mode_errors.dat};
+				\addlegendentry{lift}
+        \end{groupplot}
+    \end{tikzpicture}
+\end{document}

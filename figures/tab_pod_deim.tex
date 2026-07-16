@@ -1,0 +1,76 @@
+\documentclass[sn-mathphys-num]{sn-jnl}
+\input{figures_preamble}
+\usepackage[active,tightpage]{preview}
+\setlength\PreviewBorder{0pt}
+
+\newcommand{\ReadPODDEIMResults}[2]{%
+  {%
+    \input{#2}%
+    \expandafter\xdef\csname PODDEIMDimRB#1\endcsname{\DimRB}%
+    \expandafter\xdef\csname PODDEIMNumEIDofs#1\endcsname{\NumEIDofs}%
+    \expandafter\xdef\csname PODDEIMMaxErrU#1\endcsname{\MaxErrU}%
+    \expandafter\xdef\csname PODDEIMMaxErrDrag#1\endcsname{\MaxErrDrag}%
+    \expandafter\xdef\csname PODDEIMMaxErrLift#1\endcsname{\MaxErrLift}%
+    \expandafter\xdef\csname PODDEIMTimeReduction#1\endcsname{\TimeReduction}%
+    \expandafter\xdef\csname PODDEIMMedianTimeFOM#1\endcsname{\MedianTimeFOM}%
+    \expandafter\xdef\csname PODDEIMMedianTimeROM#1\endcsname{\MedianTimeROM}%
+    \expandafter\xdef\csname PODDEIMMedianTimeSpeedup#1\endcsname{\MedianTimeSpeedup}%
+  }%
+}
+\ReadPODDEIMResults{A}{\outputdir/navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/results.tex}
+\ReadPODDEIMResults{B}{\outputdir/navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/results.tex}
+\ReadPODDEIMResults{C}{\outputdir/navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/results.tex}
+\ReadPODDEIMResults{D}{\outputdir/navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/results.tex}
+\ReadPODDEIMResults{E}{\outputdir/navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/results.tex}
+\ReadPODDEIMResults{F}{\outputdir/navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/results.tex}
+\ReadPODDEIMResults{G}{\outputdir/navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/results.tex}
+\ReadPODDEIMResults{H}{\outputdir/navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/results.tex}
+\ReadPODDEIMResults{I}{\outputdir/navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/results.tex}
+\newcommand{\PODDEIMResultsRow}[1]{%
+    \csname #1A\endcsname &
+    \csname #1B\endcsname &
+    \csname #1C\endcsname &
+    \csname #1D\endcsname &
+    \csname #1E\endcsname &
+    \csname #1F\endcsname &
+    \csname #1G\endcsname &
+    \csname #1H\endcsname &
+    \csname #1I\endcsname
+}
+\newcommand{\PODDEIMResultsRowSec}[1]{%
+    \csname #1A\endcsname s&
+    \csname #1B\endcsname s&
+    \csname #1C\endcsname s&
+    \csname #1D\endcsname s&
+    \csname #1E\endcsname s&
+    \csname #1F\endcsname s&
+    \csname #1G\endcsname s&
+    \csname #1H\endcsname s&
+    \csname #1I\endcsname s
+}
+
+\begin{document}
+\begin{preview}
+	\resizebox{\columnwidth}{!}{%
+	    \begin{tabular}{ll|rrrrrrrrr}
+	        \toprule
+	        \multicolumn{2}{l|}{Number of snapshots:} & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+	        \midrule
+	        \multicolumn{2}{l|}{RB dimension:} & \PODDEIMResultsRow{PODDEIMDimRB}\\
+	        \multicolumn{2}{l|}{Interpolation points:} & \PODDEIMResultsRow{PODDEIMNumEIDofs}\\
+	        \midrule
+	        \multirow{3}{*}{\rotatebox{90}{\parbox[c]{1cm}{\centering Max. relative errors}}} &
+            $\NSRelErrMaxState$: & \PODDEIMResultsRow{PODDEIMMaxErrU}\\
+	        & $\NSRelErrMaxDrag$: & \PODDEIMResultsRow{PODDEIMMaxErrDrag}\\
+	        & $\NSRelErrMaxLift$: & \PODDEIMResultsRow{PODDEIMMaxErrLift}\\
+	        \midrule
+	        \multirow{4}{*}{\rotatebox{90}{\parbox[c]{1.4cm}{\centering Timings}}}
+	        & Reduction: & \PODDEIMResultsRowSec{PODDEIMTimeReduction}\\
+	        & FOM simulation: & \PODDEIMResultsRowSec{PODDEIMMedianTimeFOM}\\
+	        & ROM simulation: & \PODDEIMResultsRowSec{PODDEIMMedianTimeROM}\\
+	        & Speedup: & \PODDEIMResultsRow{PODDEIMMedianTimeSpeedup}\\
+	        \botrule
+	    \end{tabular}
+	}
+\end{preview}
+\end{document}

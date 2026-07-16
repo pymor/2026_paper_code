@@ -1,0 +1,18 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+            xlabel={Number of data points},
+            ylabel={Relative error},
+            grid,
+            % legend pos=outer north east,
+        ]
+        \addplot[mplC0, no marks] table[x=n, y=hinf]{msd_chain/data-driven/loewner_data_amount.dat};
+        \addlegendentry{$\mathcal{H}_\infty$}
+        \addplot[mplC1, no marks] table[x=n, y=htwo]{msd_chain/data-driven/loewner_data_amount.dat};
+        \addlegendentry{$\mathcal{H}_2$}
+    \end{semilogyaxis}
+\end{tikzpicture}
+\end{document}

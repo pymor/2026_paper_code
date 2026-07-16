@@ -1,0 +1,91 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\pgfplotsset{
+	SpeedupStyle/.style={
+		width=0.38\textwidth,
+		xlabel={$|\mathcal{S}_{\mathrm{train}}|$},
+		axis y line*=left,
+		ylabel style={color=colorDrag},
+		y tick scale label style={xshift=-10pt},
+		ytick={1e4,1e5,1e6,1e7},
+		ymin=1e4,
+		ymax=1e7,
+	},
+	CentersStyle/.style={
+		width=0.38\textwidth,
+		anchor=south west,
+		axis y line*=right,
+		axis x line=none,
+		ylabel style={color=colorLift},
+		ytick={0,5,...,25},
+		ymin=0,
+		ymax=25,
+	}
+}
+
+\begin{document}
+	\begin{tikzpicture}
+		% FOM-ML
+		\begin{axis}[
+			SpeedupStyle,
+			ymode=log,
+			name=ax1,
+			title={\FOMML},
+			ylabel={average speedup},
+			]
+			\addplot+[color=colorDrag, mark=] table[x index=0, y index=1]
+			{navier_stokes/ml/fom_output_ml_vkoga/mean_output_speedups.dat};
+		\end{axis}
+		\begin{axis}[
+			CentersStyle,
+			at={(ax1.south west)},
+			]
+			\addplot+[color=colorLift, mark=, dashed] table[x index=0, y index=1]
+			{navier_stokes/ml/fom_output_ml_vkoga/vkoga_centers_history.dat};
+		\end{axis}
+
+		% POD-ML
+		\begin{axis}[
+			SpeedupStyle,
+			ymode=log,
+			name=ax2,
+			at={(ax1.outer south east)},
+			anchor=outer south west,
+			xshift=1cm,
+			title={\PODML},
+			]
+			\addplot+[color=colorDrag, mark=] table[x index=0, y index=1]
+			{navier_stokes/ml/fom_pod_state_output_ml_vkoga/mean_output_speedups.dat};
+		\end{axis}
+		\begin{axis}[
+			CentersStyle,
+			at={(ax2.south west)},
+			]
+			\addplot+[color=colorLift, mark=, dashed] table[x index=0, y index=1]
+			{navier_stokes/ml/fom_pod_state_output_ml_vkoga/vkoga_centers_history.dat};
+		\end{axis}
+
+		% POD-DEIM-ML
+		\begin{axis}[
+			SpeedupStyle,
+			ymode=log,
+			name=ax3,
+			at={(ax2.outer south east)},
+			anchor=outer south west,
+			xshift=1cm,
+			title={\PODDEIMML},
+			]
+			\addplot+[color=colorDrag, mark=] table[x index=0, y index=1]
+			{navier_stokes/ml/pod_deim_state_output_ml_vkoga/mean_output_speedups.dat};
+		\end{axis}
+		\begin{axis}[
+			CentersStyle,
+			at={(ax3.south west)},
+			ylabel={VKOGA centers},
+			]
+			\addplot+[color=colorLift, mark=, dashed] table[x index=0, y index=1]
+			{navier_stokes/ml/pod_deim_state_output_ml_vkoga/vkoga_centers_history.dat};
+		\end{axis}
+	\end{tikzpicture}
+\end{document}

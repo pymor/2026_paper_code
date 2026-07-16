@@ -1,0 +1,22 @@
+\documentclass[sn-mathphys-num]{sn-jnl}
+\input{figures_preamble}
+\usepackage[active,tightpage]{preview}
+\setlength\PreviewBorder{0pt}
+
+\begin{document}
+\begin{preview}
+\begin{minipage}{\textwidth}
+	\captionsetup{type=figure}
+	\begin{subfigure}[c]{0.5\textwidth}
+		\centering
+		\includegraphics[width=0.95\textwidth]{\outputdir/navier_stokes/dmd/fom_final_0_0010_u_00000.png}
+		\subcaption{FOM solution}
+	\end{subfigure}
+	\begin{subfigure}[c]{0.5\textwidth}
+		\centering
+		\includegraphics[width=0.95\textwidth]{\outputdir/navier_stokes/dmd/dmd_5modes_final_0_0010_u_00000.png}
+		\subcaption{DMD solution}
+	\end{subfigure}
+\end{minipage}
+\end{preview}
+\end{document}

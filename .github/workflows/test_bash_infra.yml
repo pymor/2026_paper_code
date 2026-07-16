@@ -1,0 +1,115 @@
+---
+name: Test Bash infrastructure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+  pull-requests: write  # required for mshick/add-pr-comment
+
+concurrency:
+  group: test_bash_infra_${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  run_natively:
+    name: 🛠 (natively)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25  # something is off if we need more than this
+    defaults:
+      run:
+        shell: bash -elo pipefail {0}
+    env:
+      # Some GitHub Actions runners (Azure VMs) expose an InfiniBand/MANA network
+      # device that UCX tries to use but cannot.  Restrict UCX to TCP to
+      # prevent MPI_Init from aborting with "Operation not supported".
+      UCX_TLS: tcp,self,sm
+    steps:
+    - name: Install system dependencies
+      run: |-
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          diff-pdf-wx \
+          latexmk \
+          texlive-fonts-recommended \
+          texlive-latex-extra \
+          texlive-luatex \
+          texlive-pictures \
+
+    - name: Checkout
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+
+    - name: 00_setup.bash
+      run: bash 00_setup.bash
+
+      # We need to run our scripts in reverse order ...
+    - name: 03_generate_figures_from_output.bash
+      run: |-
+        source 01_activate_env.bash
+        bash 03_generate_figures_from_output.bash
+
+      # ... as this one will not generate the correct data with CI=1
+    - name: 02_generate_output_from_code.bash
+      run: |-
+        source 01_activate_env.bash
+        CI=1 bash 02_generate_output_from_code.bash
+
+  run_dockerised:
+    name: 🐳 (dockerised)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25  # something is off if we need more than this
+    defaults:
+      run:
+        shell: bash -elo pipefail {0}
+    env:
+      # Some GitHub Actions runners (Azure VMs) expose an InfiniBand/MANA network
+      # device that UCX tries to use but cannot.  Restrict UCX to TCP to
+      # prevent MPI_Init from aborting with "Operation not supported".
+      UCX_TLS: tcp,self,sm
+      COMPOSE_FILE: docker/docker-compose.yml
+    steps:
+    - name: Checkout
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+      with:
+        fetch-depth: 0
+
+    - name: Log in to GHCR
+      uses: docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee  # v4.2.0
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Detect Docker-related changes
+      id: detect
+      # Ensure to keep this in sync with the `path` field in the docker-publish.yml
+      run: |
+        if git diff --name-only origin/main -- \
+            docker/Dockerfile conda-linux-64.lock 00_setup.bash \
+          | grep -q .; then
+          echo "docker_changed=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "docker_changed=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Pull image (Docker setup unchanged)
+      if: steps.detect.outputs.docker_changed == 'false'
+      run: docker compose pull dev
+
+    - name: Build image (Docker setup changed)
+      if: steps.detect.outputs.docker_changed == 'true'
+      run: docker compose build dev
+
+      # We need to run our scripts in reverse order ...
+    - name: 03_generate_figures_from_output.bash
+      run: |-
+        docker compose run --rm dev bash 03_generate_figures_from_output.bash
+
+      # ... as this one will not generate the correct data with CI=1
+    - name: 02_generate_output_from_code.bash
+      run: CI=1 docker compose run --rm dev bash 02_generate_output_from_code.bash

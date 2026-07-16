@@ -1,0 +1,45 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+    \begin{tikzpicture}
+        \begin{groupplot}[
+               group style={
+                   group size=3 by 1,
+                   horizontal sep=1.5cm,
+                   vertical sep=1.7cm,
+               },
+               width=0.35\textwidth,
+               xlabel=$\nu$,
+               xmode=log,
+               ymode=log,
+           ]
+           \nextgroupplot[
+               % legend to name=first,
+               % legend style={legend columns=10},
+               title={FOM drag},
+               legend pos={north west},
+           ]
+           \addplot[colorDrag, mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/max_drag.dat};
+           \nextgroupplot[
+               % legend to name=first,
+               % legend style={legend columns=10},
+               title={FOM lift},
+               legend pos={north west},
+           ]
+           \pgfplotsset{cycle list shift=1}
+           \addplot[colorLift, mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/max_lift.dat};
+           % \coordinate (c1) at (rel axis cs:0,1);
+           \nextgroupplot[
+               title={relative error},
+           ]
+            \addplot[colorDrag, mark=] table[x index=0, y expr={abs(\thisrowno{3})/\thisrowno{1}}]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/max_drag.dat};
+           % \addlegendentry{drag}
+            \addplot[colorLift, mark=] table[x index=0, y expr={abs(\thisrowno{3})/\thisrowno{1}}]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/max_lift.dat};
+           % \addlegendentry{lift}
+           % \coordinate (c2) at (rel axis cs:1,1);
+        \end{groupplot}
+        % \coordinate (c3) at ($(c1)!.5!(c2)$);
+        % \node[below] at (c3 |- current bounding box.south) {\pgfplotslegendfromname{first}};
+   \end{tikzpicture}
+\end{document}

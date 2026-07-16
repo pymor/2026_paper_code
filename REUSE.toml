@@ -1,0 +1,75 @@
+version = 1
+SPDX-PackageName = "2026_pymor_paper_code"
+SPDX-PackageSupplier = "Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler"
+SPDX-PackageDownloadLocation = "https://github.com/pymor/2026_pymor_paper_code"
+
+# NOTE: When a file matches multiple [[annotations]] blocks, the LAST matching
+# block wins. Broad directory rules are declared first; specific third-party
+# overrides are declared afterwards so they take precedence.
+
+# --- Repository infrastructure: Bash scripts, Docker, GitHub workflows, tests,
+#     config/lock files, top-level docs -> MIT (default bucket) ----------------
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler"
+SPDX-License-Identifier = "MIT"
+
+# --- Python source code -> BSD-2-Clause (matches pyMOR) ----------------------
+[[annotations]]
+path = "code/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler"
+SPDX-License-Identifier = "BSD-2-Clause"
+
+# --- Computed numerical results -> CC0-1.0 -----------------------------------
+[[annotations]]
+path = "output/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler"
+SPDX-License-Identifier = "CC0-1.0"
+
+# --- Figures, plots, tables -> CC-BY-4.0 -------------------------------------
+[[annotations]]
+path = "figures/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# --- Test suite expected-output fixtures are computed data -> CC0-1.0 --------
+#     (test drivers *.py / *.bash remain MIT via the default rule above)
+[[annotations]]
+path = "tests/expected_output/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler"
+SPDX-License-Identifier = "CC0-1.0"
+
+# --- Third-party overrides (must come LAST to win) ---------------------------
+
+# Springer Nature LaTeX class -> LPPL-1.3c (per file header)
+[[annotations]]
+path = "figures/sn-jnl.cls"
+precedence = "override"
+SPDX-FileCopyrightText = "1993-2009 The LaTeX3 Project and individual authors"
+SPDX-License-Identifier = "LPPL-1.3c"
+
+# Springer Nature BibTeX style -> "LPPL 1.0 or later" per header; LPPL-1.3c is
+# a valid later version and is the text vendored in LICENSES/.
+[[annotations]]
+path = "figures/sn-mathphys-num.bst"
+precedence = "override"
+SPDX-FileCopyrightText = "Springer Nature"
+SPDX-License-Identifier = "LPPL-1.3c"
+
+# Third-party project logos -> custom LicenseRef (trademark/branding terms)
+[[annotations]]
+path = [
+    "figures/dealII.png",
+    "figures/dune.png",
+    "figures/fenics.png",
+    "figures/netgen.png",
+    "figures/scikit-fem.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "The respective third-party projects (see LICENSES/LicenseRef-ProjectLogos.txt)"
+SPDX-License-Identifier = "LicenseRef-ProjectLogos"

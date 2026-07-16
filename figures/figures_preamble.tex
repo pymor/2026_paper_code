@@ -1,0 +1,53 @@
+\input{shared_preamble}
+
+\providecommand{\outputdir}{../output}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+
+\usepgfplotslibrary{groupplots}
+\usepgfplotslibrary{colorbrewer}
+\pgfplotsset{
+    compat=1.16,
+    every tick label/.append style={font=\small},
+    legend style={
+        font=\small,
+        /tikz/every even column/.append style={column sep=0.2cm},
+    },
+    legend cell align={left},
+    cycle list/Set1,
+    cycle multiindex* list={
+        mark list*\nextlist
+        Set1\nextlist
+    },
+    every axis plot/.append style={semithick, mark options={scale=0.75}},
+    table/search path={\outputdir/},
+}
+
+\definecolor{colorLift}{RGB}{228,26,28}
+\definecolor{colorDrag}{RGB}{55,126,184}
+\definecolor{colorState}{RGB}{77,175,74}
+
+\definecolor{colorFOMML}{RGB}{228,26,28}
+\definecolor{colorPODML}{RGB}{55,126,184}
+\definecolor{colorPODDEIMML}{RGB}{77,175,74}
+\definecolor{colorPODDEIM}{RGB}{152,78,163}
+
+\definecolor{mplC0}{HTML}{1F77B4}
+\definecolor{mplC1}{HTML}{FF7F0E}
+\definecolor{mplC2}{HTML}{2CA02C}
+\definecolor{mplC3}{HTML}{D62728}
+\definecolor{mplC4}{HTML}{9467BD}
+\definecolor{mplC5}{HTML}{8C564B}
+\definecolor{mplC6}{HTML}{E377C2}
+\definecolor{mplC7}{HTML}{7F7F7F}
+\definecolor{mplC8}{HTML}{BCBD22}
+\definecolor{mplC9}{HTML}{17BECF}
+
+\def\markerFOMML{}%square*}
+\def\markerPODML{}%triangle*}
+\def\markerPODDEIMML{}%*}
+
+\tikzstyle{node_hapod} = [rectangle, text centered, thick, draw=colorDrag, fill=colorDrag!30, font=\normalsize]
+\tikzstyle{arrow} = [thick, ->, >=stealth]

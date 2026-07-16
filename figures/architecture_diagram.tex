@@ -1,0 +1,141 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+
+\definecolor{color-foms}{HTML}{00578a}
+\definecolor{color-reductors}{HTML}{b30d7f}
+\definecolor{color-algorithms}{HTML}{7ab51d}
+%\definecolor{color-roms}{HTML}{009dd1}
+\colorlet{color-roms}{color-foms}
+
+\newcommand{\cfoms}[1]{{\color{color-foms}#1}}
+\newcommand{\creductors}[1]{{\color{color-reductors}#1}}
+\newcommand{\calgorithms}[1]{{\color{color-algorithms}#1}}
+\newcommand{\croms}[1]{{\color{color-roms}#1}}
+
+\tikzset{
+	node/.style={draw, thick, rectangle, align=center, rounded corners, inner sep=8pt},
+	reductors/.style={node, draw=color-reductors},
+	algorithms/.style={node, dashed, draw=color-algorithms, font=\footnotesize, inner sep=5pt},
+	foms/.style={node, draw=color-foms},
+	roms/.style={node, draw=color-roms},
+	nodetitle/.style={draw=none, fill=white, font=\scriptsize\ttfamily, inner sep=2pt},
+	arrow/.style={->, >=latex, thick, shorten >=0.05cm, shorten <=0.05cm},
+}
+
+\newcommand{\code}[1]{\scriptsize\ttfamily#1}
+
+\begin{document}
+	\begin{tikzpicture}[node distance=4.5cm and 3cm]
+		\node (measurements) {Measurements};
+		\node[foms, below=0.75cm of measurements.south, anchor=north] (data) {\cfoms{Data}\\[5pt]\code{\begin{tabular}{c}
+			np.ndarray \\
+			VectorArray
+		\end{tabular}}};
+		\draw[arrow, color-foms] (measurements) -- (data);
+		\node[foms, below=of data.west, anchor=west] (foms) {\cfoms{Full Order Models}\\[5pt]\code{\begin{tabular}{lr}
+			InstationaryModel & LTIModel \\
+			StationaryModel & SecondOrderModel \\
+			SaddlePointModel & PHLTIModel
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (foms.north east) {pymor.models};
+		\coordinate (foms-to-data) at ($(data.south west)!0.5!(data.south)$);
+		\coordinate (data-to-reductors) at ($(data.south east)!0.5!(data.south)$);
+		\draw[arrow, draw=color-foms] (foms-to-data |- foms.north) -- node[nodetitle, midway, anchor=west, xshift=-0.75cm] {\code{\begin{tabular}{l}
+			\cfoms{data} = \cfoms{fom}.solve(mu) \\
+			\cfoms{data} = \cfoms{fom}.output(mu) \\
+			\cfoms{data} = \cfoms{fom}.transfer\_function.eval\_tf(s, mu)
+		\end{tabular}}} (foms-to-data);
+		\node[foms, below=4cm of foms.west, anchor=west] (external) {\cfoms{External PDE Solvers}\\[5pt]\code{\begin{tabular}{c}
+			\includegraphics[height=0.5cm]{netgen.png} \raisebox{0.75\height}{Netgen/NGSolve}\qquad \includegraphics[height=0.5cm]{scikit-fem.png} \\[5pt]
+			\includegraphics[height=0.5cm]{dealII.png} \raisebox{\height}{deal.II}\qquad\includegraphics[height=0.5cm]{dune.png}\qquad \raisebox{0.75\height}{FEniCSx/FEniCS} \includegraphics[height=0.5cm]{fenics.png}
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (external.north east) {pymor.bindings};
+		\draw[arrow, draw=color-foms] (foms-to-data |- external.north) -- node[nodetitle, midway, anchor=west, xshift=-0.75cm] {\code{\begin{tabular}{l}
+			operator = $\ldots$ \\
+			rhs \hphantom{textt}= $\ldots$ \\
+			\cfoms{fom} \hphantom{textt}= \cfoms{$\ldots$\,Model}(operator, rhs, $\ldots$)
+		\end{tabular}}} (foms-to-data |- foms.south);
+
+		\node[reductors, anchor=south west, minimum width=6.5cm] (dd-reductors) at ($(data.south west)!0.5!(foms.north west)+(7,0.25)$) {\code{\begin{tabular}{lr}
+			$\cdots$ & LoewnerReductor \\
+			DataDrivenReductor & PAAAReductor \\
+			DataDrivenPODReductor & TFIRKAReductor
+		\end{tabular}}\\[5pt]\creductors{Data-driven Reductors}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (dd-reductors.north east) {pymor.reductors};
+		\node[reductors, anchor=north west, minimum width=6.5cm] (mb-reductors) at ($(data.south west)!0.5!(foms.north west)+(7,-0.25)$) {\creductors{Model-based Reductors}\\[5pt]\code{\begin{tabular}{lr}
+			CoerciveRBReductor & BTReductor \\
+			LSRBStokesReductor & LTIPGReductor \\
+			ParabolicRBReductor & IRKAReductor
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (mb-reductors.north east) {pymor.reductors};
+		\coordinate (data-to-dd-reductors-end) at ($(dd-reductors.west)!0.5!(dd-reductors.south west)$);
+		\draw[arrow, color-foms] (data-to-reductors) .. controls (data-to-reductors |- data-to-dd-reductors-end) and (data-to-reductors |- data-to-dd-reductors-end) .. node[nodetitle, pos=0.8, text=black] {\code{\creductors{reductor} = \creductors{$\ldots$\,Reductor}(\cfoms{data})}} (data-to-dd-reductors-end);
+		\coordinate (foms-to-mb-reductors-end) at ($(mb-reductors.west)!0.5!(mb-reductors.north west)$);
+		\draw[arrow, color-foms] (data-to-reductors |- foms.north) .. controls (data-to-reductors |- foms-to-mb-reductors-end) and (data-to-reductors |- foms-to-mb-reductors-end) .. node[nodetitle, pos=0.8, text=black] {\code{\creductors{reductor} = \creductors{$\ldots$\,Reductor}(\cfoms{fom})}} (foms-to-mb-reductors-end);
+
+		\coordinate (center-reductors) at ($(dd-reductors.east)!0.5!(mb-reductors.east)$);
+		\node[roms] (roms) at ($(center-reductors)+(7.5,0)$) {\code{\begin{tabular}{lr}
+			DataDrivenModel & \hphantom{textei} \\
+			DataDrivenInstationaryModel &
+		\end{tabular}}\\[5pt]\croms{Reduced Order Models}\\[5pt]\code{\begin{tabular}{lr}
+			InstationaryModel & LTIModel \\
+			StationaryModel & SecondOrderModel \\
+			SaddlePointModel & PHLTIModel
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (roms.north east) {pymor.models};
+
+		\coordinate (merge) at ($(dd-reductors.south east)!0.5!(dd-reductors.east)+(0.5,0)$);
+		\coordinate (merge2) at ($(mb-reductors.north east)!0.5!(mb-reductors.east)+(0.5,0)$);
+		\draw[arrow, color-reductors] ($(dd-reductors.south east)!0.5!(dd-reductors.east)$) .. controls (merge) and (merge) .. ($(merge)-(0,0.25)$) -- ($(merge)-(0,0.25)$) .. controls (merge |- roms.west) and (merge |- roms.west) .. ($(roms.west)-(3,0)$) -- (roms.west);
+		\draw[arrow, color-reductors] ($(mb-reductors.north east)!0.5!(mb-reductors.east)$) .. controls (merge2) and (merge2) .. ($(merge2)+(0,0.25)$) -- ($(merge2)+(0,0.25)$) .. controls (merge2 |- roms.west) and (merge2 |- roms.west) .. node[pos=1.225, nodetitle, text=black] (reduce) {\code{\croms{rom} = \creductors{reductor}.reduce()}} ($(roms.west)-(3,0)$);
+
+		\coordinate (outputs) at ($(roms.south)-(0,2)$);
+		\draw[arrow, color-roms] (roms.south) -- node[midway, nodetitle, text=black] {\code{\begin{tabular}{l}
+			\croms{rom}.solve(mu) \\
+			\croms{rom}.output(mu) \\
+			\croms{rom}.transfer\_function.eval\_tf(s, mu)
+		\end{tabular}}} (outputs);
+		\node[anchor=east] at ($(outputs)-(0.25,0)$) {Control};
+		\node[anchor=west] at ($(outputs)+(0.25,0)$) {Inverse Problems};
+		\node[anchor=north] at ($(outputs)-(0,0.5)$) {Uncertainty Quantification};
+		\node[anchor=north] at ($(outputs)-(0.5,1.25)$) {Optimization};
+		\node[anchor=north] at ($(outputs)-(-1.5,1.25)$) {$\ldots$\vphantom{pt}};
+
+		\node[algorithms, anchor=south] (ml-algos) at ($(dd-reductors.north east)+(-2,0.75)$) {\calgorithms{Machine Learning Algorithms}\\[3pt]\code{\begin{tabular}{c}
+			VKOGARegressor \\
+			NeuralNetworkRegressor
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (ml-algos.north east) {pymor.algorithms.ml};
+		\draw[arrow, color-algorithms, dashed, shorten <=0cm] (reduce.north) to[out=90,in=-30] ($(ml-algos.south)!0.5!(ml-algos.south east)$);
+		\node[algorithms, anchor=south] (basis-gene) at ($(roms.north east)+(-2,0.75)$) {\calgorithms{Basis Generation Algorithms}\\[3pt]\code{\begin{tabular}{lr}
+			estimate\_image & dmd \\
+			psd\_cotangent\_lift & greedy
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (basis-gene.north east) {pymor.algorithms};
+		\draw[arrow, color-algorithms, dashed, shorten <=0cm, shorten >=-0.025cm] (reduce.north) to[out=90,in=-150] (basis-gene.south west);
+		\node[algorithms, anchor=center] (data-compress) at ($(ml-algos.east)!0.5!(basis-gene.west)$) {\calgorithms{Data Compression Algorithms}\\[3pt]\code{\begin{tabular}{lcr}
+			hapod & randomized\_svd & pod
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (data-compress.north east) {pymor.algorithms};
+		\draw[arrow, color-algorithms, dashed, shorten <=0cm] (reduce.north) to[out=90,in=-90] (data-compress.south);
+		\node[algorithms, anchor=north] (krylov-subspace) at ($(mb-reductors.south)-(0,1.25)$) {\calgorithms{Krylov Subspace Algorithms}\\[3pt]\code{\begin{tabular}{lr}
+			eigs & tangential\_rational\_krylov
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (krylov-subspace.north east) {pymor.algorithms};
+		\draw[arrow, color-algorithms, dashed, shorten <=0cm] (reduce.south) to[out=-90,in=0] (krylov-subspace.east);
+		\node[algorithms, anchor=north] (matrix-equation) at ($(krylov-subspace.south east)-(0,1.25)$) {\calgorithms{Matrix Equation Algorithms}\\[3pt]\code{\begin{tabular}{lr}
+			solve\_sylv\_schur & solve\_lyap\_lrcf \\
+			\multicolumn{2}{c}{solve\_ricc\_lrcf}
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (matrix-equation.north east) {pymor.algorithms};
+		\draw[arrow, color-algorithms, dashed, shorten <=0cm, shorten >=0.2cm] (reduce.south) to[out=-90,in=45] ($(matrix-equation.north)!0.5!(matrix-equation.north east)$);
+		\node[algorithms, anchor=west] (hyperreduction) at ($(matrix-equation.east)+(1,0)$) {\calgorithms{Hyperreduction Algorithms}\\[3pt]\code{\begin{tabular}{lcr}
+			deim & ei\_greedy & qdeim
+		\end{tabular}}};
+		\node[nodetitle, anchor=east, xshift=-7pt] at (hyperreduction.north east) {pymor.algorithms};
+		\draw[arrow, color-algorithms, dashed, shorten <=0cm] (reduce.south) to[out=-90,in=135] ($(hyperreduction.north)!0.5!(hyperreduction.north west)$);
+	\end{tikzpicture}
+\end{document}

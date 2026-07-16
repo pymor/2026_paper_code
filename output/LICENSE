@@ -1,0 +1,22 @@
+The computed numerical results in this directory (output/) are dedicated to
+the public domain under the Creative Commons CC0 1.0 Universal Public Domain
+Dedication.
+
+To the extent possible under law, Hendrik Kleikamp, Petar Mlinarić,
+Stephan Rave and Felix Schindler have waived all copyright and related or
+neighboring rights to the data files in this directory. You can copy, modify,
+distribute and use the data, even for commercial purposes, all without asking
+permission.
+
+SPDX-License-Identifier: CC0-1.0
+
+The full legal text of the CC0 1.0 dedication is available at:
+
+    https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Note on citation: although CC0 imposes no legal obligation to give credit, if
+you make use of these results in academic work we kindly ask you to cite the
+associated publication:
+
+    Data-Driven Model Order Reduction with pyMOR (2026)
+    Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler

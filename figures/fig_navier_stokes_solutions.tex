@@ -1,0 +1,25 @@
+\documentclass[sn-mathphys-num]{sn-jnl}
+\input{figures_preamble}
+\usepackage[active,tightpage]{preview}
+\setlength\PreviewBorder{0pt}
+
+\begin{document}
+\begin{preview}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{rcc}
+        &mag.\ of velocity field~$v_h(\eta,5)$ & pressure field~$p_h(\eta,5)$\\
+        \rotatebox{90}{\scalebox{0.85}{\hspace{1mm}$\nu = 10^{-3}$}}\hspace{-2mm}
+        &\includegraphics[width=0.45\textwidth]{\outputdir/navier_stokes/solutions/sol_0_0010_5_0000_u_00000.png}
+        &\includegraphics[width=0.45\textwidth]{\outputdir/navier_stokes/solutions/sol_0_0010_5_0000_p_00000.png}\\
+        \rotatebox{90}{\scalebox{0.85}{\hspace{1mm}$\nu = 10^{-2}$}}\hspace{-2mm}
+        &\includegraphics[width=0.45\textwidth]{\outputdir/navier_stokes/solutions/sol_0_0100_5_0000_u_00000.png}
+        &\includegraphics[width=0.45\textwidth]{\outputdir/navier_stokes/solutions/sol_0_0100_5_0000_p_00000.png}\\
+        \rotatebox{90}{\scalebox{0.85}{\hspace{1mm}$\nu = 10^{-1}$}}\hspace{-2mm}
+        &\includegraphics[width=0.45\textwidth]{\outputdir/navier_stokes/solutions/sol_0_1000_5_0000_u_00000.png}
+        &\includegraphics[width=0.45\textwidth]{\outputdir/navier_stokes/solutions/sol_0_1000_5_0000_p_00000.png}\\
+        \rotatebox{90}{\scalebox{0.85}{\hspace{1.75mm}$\nu = 10^{0}$}}\hspace{-2mm}
+        &\includegraphics[width=0.45\textwidth]{\outputdir/navier_stokes/solutions/sol_1_0000_5_0000_u_00000.png}
+        &\includegraphics[width=0.45\textwidth]{\outputdir/navier_stokes/solutions/sol_1_0000_5_0000_p_00000.png}
+    \end{tabular}
+\end{preview}
+\end{document}

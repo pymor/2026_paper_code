@@ -1,0 +1,24 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+\begin{tikzpicture}
+    \begin{loglogaxis}[
+            xlabel={Frequency [rad]},
+            ylabel={Magnitude $\lVert \cdot \rVert_F$},
+            grid,
+            legend pos=outer north east,
+        ]
+        \addplot[mplC0, no marks] table[x=w, y=m]{msd_chain/model-based/mag.dat};
+        \addlegendentry{FOM}
+        \addplot[mplC1, no marks] table[x=w, y=bt]{msd_chain/model-based/err.dat};
+        \addlegendentry{BT error}
+        \addplot[mplC2, no marks] table[x=w, y=irka]{msd_chain/model-based/err.dat};
+        \addlegendentry{IRKA error}
+        \addplot[mplC3, no marks] table[x=w, y=so]{msd_chain/model-based/err.dat};
+        \addlegendentry{SOBTp error}
+        \addplot[mplC4, no marks] table[x=w, y=ph]{msd_chain/model-based/err.dat};
+        \addlegendentry{PH-IRKA error}
+    \end{loglogaxis}
+\end{tikzpicture}
+\end{document}

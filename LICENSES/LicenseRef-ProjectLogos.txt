@@ -1,0 +1,17 @@
+LicenseRef-ProjectLogos
+
+The image files covered by this reference are the official logos of
+third-party open-source projects, included in this repository solely to
+identify and give attribution to those projects in figures and documentation.
+
+    dealII.png      -- deal.II project      (https://www.dealii.org)
+    dune.png        -- DUNE project         (https://www.dune-project.org)
+    fenics.png      -- FEniCS project       (https://fenicsproject.org)
+    netgen.png      -- Netgen/NGSolve       (https://ngsolve.org)
+    scikit-fem.png  -- scikit-fem project   (https://github.com/kinnala/scikit-fem)
+
+These logos are the property and, where applicable, trademarks of their
+respective projects. They are NOT licensed under the terms that apply to the
+rest of this repository. Their inclusion here does not imply endorsement.
+Reuse of these logos is subject to the trademark and branding policies of the
+respective projects; consult those projects before reusing their logos.

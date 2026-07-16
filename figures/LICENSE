@@ -1,0 +1,42 @@
+The figures, plots and tables in this directory (figures/) -- including the
+LaTeX sources (*.tex), the generated PDF files (*.pdf) and this directory's
+README.md -- are licensed under the Creative Commons Attribution 4.0
+International License (CC-BY-4.0), except where noted below.
+
+Copyright (c) 2026 Hendrik Kleikamp, Petar Mlinarić, Stephan Rave,
+                   Felix Schindler
+
+You are free to share and adapt this material for any purpose, even
+commercially, provided you give appropriate credit to the authors and the
+associated publication:
+
+    Data-Driven Model Order Reduction with pyMOR (2026)
+    Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler
+
+SPDX-License-Identifier: CC-BY-4.0
+
+The full legal text of the CC-BY-4.0 license is available at:
+
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+================================================================================
+Exceptions (third-party material NOT covered by CC-BY-4.0)
+================================================================================
+
+The following files are logos/trademarks owned by their respective projects.
+They are included here for illustrative/attribution purposes only and are NOT
+licensed under CC-BY-4.0 by the authors of this repository. Their use is
+subject to the terms and trademark policies of the respective projects:
+
+    dealII.png      -- deal.II project      (https://www.dealii.org)
+    dune.png        -- DUNE project         (https://www.dune-project.org)
+    fenics.png      -- FEniCS project       (https://fenicsproject.org)
+    netgen.png      -- Netgen/NGSolve       (https://ngsolve.org)
+    scikit-fem.png  -- scikit-fem project   (https://github.com/kinnala/scikit-fem)
+
+The following files are third-party typesetting resources provided by the
+publisher (Springer Nature) for compiling the figures and are subject to the
+publisher's own terms, not CC-BY-4.0:
+
+    sn-jnl.cls
+    sn-mathphys-num.bst

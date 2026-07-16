@@ -1,0 +1,14 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+	\begin{tikzpicture}[scale=4]
+		\node[inner sep=0, anchor=south west] at (0,0) {\includegraphics[width=8.8cm,height=1.64cm]{navier_stokes_grid.png}};
+		\draw[thick] (0,0) -- (2.2,0) -- (2.2,0.41) -- (0,0.41) -- cycle;
+		\draw[thick] (0.2,0.2) circle (0.05);
+		\foreach \i in {1,...,9}
+		{
+			\draw[thick, ->, >=latex] (0,0.041*\i) -- (0.1,0.041*\i);
+		}
+	\end{tikzpicture}
+\end{document}

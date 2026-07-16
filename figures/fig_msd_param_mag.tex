@@ -1,0 +1,66 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+
+\begin{document}
+    \begin{tikzpicture}
+        \begin{groupplot}[
+                group style={
+                    group size=2 by 2,
+                    horizontal sep=2ex,
+                    vertical sep=2ex,
+                },
+                enlargelimits=false,
+                axis on top,
+                width=20em,
+                height=18em,
+                xmode=log,
+                ymode=log,
+                colormap/viridis,
+            ]
+            \nextgroupplot[
+                xticklabels=\empty,
+                ylabel={Parameter},
+            ]
+            \addplot graphics[xmin=1e-5, xmax=1e3, ymin=0.5, ymax=10]
+                {\outputdir/msd_chain/parametric/fom_mag.png};
+
+            \nextgroupplot[
+                xticklabels=\empty,
+                yticklabels=\empty,
+            ]
+            \addplot graphics[xmin=1e-5, xmax=1e3, ymin=0.5, ymax=10]
+                {\outputdir/msd_chain/parametric/err_bt_mag.png};
+
+            \nextgroupplot[
+                xlabel={Frequency [rad]},
+                ylabel={Parameter},
+            ]
+            \addplot graphics[xmin=1e-5, xmax=1e3, ymin=0.5, ymax=10]
+                {\outputdir/msd_chain/parametric/err_irka_mag.png};
+
+            \nextgroupplot[
+                xlabel={Frequency [rad]},
+                yticklabels=\empty,
+            ]
+            \addplot graphics[xmin=1e-5, xmax=1e3, ymin=0.5, ymax=10]
+                {\outputdir/msd_chain/parametric/err_paaa_mag.png};
+        \end{groupplot}
+
+        \begin{axis}[
+                hide axis,
+                scale only axis,
+                colorbar,
+                colormap/viridis,
+                point meta min=1e-12,
+                point meta max=6.01651e-01,
+                colorbar style={
+                    at={($(group c2r1.north east)!0.5!(group c2r2.south east)$)},
+                    anchor=west,
+                    height=64.71ex,
+                    ymode=log,
+                },
+            ]
+            \addplot [draw=none] coordinates {(0,0)};
+        \end{axis}
+    \end{tikzpicture}
+\end{document}

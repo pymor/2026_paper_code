@@ -1,0 +1,16 @@
+---
+# create lockfile with
+# conda-lock --micromamba -p linux-64
+# conda-lock render
+channels:
+- conda-forge
+dependencies:
+- python=3.11
+- pymor=2025.2.1
+- fenics-dolfinx=0.10
+- pyvista
+- python-gmsh
+- tqdm
+- pytorch=2.10
+- scikit-learn=1.8
+- slycot=0.6

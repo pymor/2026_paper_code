@@ -1,0 +1,67 @@
+\documentclass[tikz, border=0cm]{standalone}
+\input{figures_preamble}
+\usepgfplotslibrary{statistics}
+
+\begin{document}
+	\begin{tikzpicture}
+		\begin{groupplot}[
+			group style={
+				group size=3 by 2,
+				horizontal sep=1.5cm,
+				vertical sep=1.75cm
+			},
+			width=0.38\textwidth,
+			ymode=log,
+			xlabel={$|\mathcal{S}_{\mathrm{train}}|$},
+			boxplot/draw direction=y,
+			ytick={1e-8,1e-6,1e-4,1e-2,1e0},
+			ymin=5e-9,
+			ymax=5e0,
+			title style={yshift=-8pt}
+			]
+			\nextgroupplot[title={\FOMML (VKOGA)}, ylabel={rel.\ drag error}]
+			\pgfplotsinvokeforeach{0,...,29}{
+				\pgfmathtruncatemacro{\pos}{#1+1}
+				\addplot+[fill=colorFOMML!30, draw=colorFOMML, mark=*, mark options={scale=0.5, fill=colorFOMML!30, draw=colorFOMML}, very thin, boxplot, boxplot/draw position=\pos]
+				table[y index=#1]
+				{navier_stokes/ml/fom_output_ml_vkoga/drag_error_statistics.dat};
+			}
+			\nextgroupplot[title={\PODML (VKOGA)}, xtick={0,10,...,30}, ylabel={rel.\ state error}]
+			\pgfplotsinvokeforeach{0,...,29}{
+				\pgfmathtruncatemacro{\pos}{#1+1}
+				\addplot+[fill=colorPODML!30, draw=colorPODML, mark=*, mark options={scale=0.5, fill=colorPODML!30, draw=colorPODML}, very thin, boxplot, boxplot/draw position=\pos]
+				table[y index=#1]
+				{navier_stokes/ml/fom_pod_state_output_ml_vkoga/solution_error_statistics.dat};
+			}
+			\nextgroupplot[title={\PODDEIMML (VKOGA)}, ylabel={}, xtick={0,50,...,200}]
+			\pgfplotsinvokeforeach{0,...,19}{
+				\pgfmathtruncatemacro{\pos}{(#1+1)*10}
+				\addplot+[fill=colorPODDEIMML!30, draw=colorPODDEIMML, mark=*, mark options={scale=0.5, fill=colorPODDEIMML!30, draw=colorPODDEIMML}, very thin, boxplot, boxplot/draw position=\pos, boxplot/box extend=8]
+				table[y index=#1]
+				{navier_stokes/ml/pod_deim_state_output_ml_vkoga/solution_error_statistics.dat};
+			}
+
+			\nextgroupplot[title={\FOMML (DNN)}, ylabel={rel.\ drag error}, ymin=1e-3, ytick={1e-3,1e-2,1e-1,1e0}]
+			\pgfplotsinvokeforeach{0,...,29}{
+				\pgfmathtruncatemacro{\pos}{#1+1}
+				\addplot+[fill=colorFOMML!30, draw=colorFOMML, mark=*, mark options={scale=0.5, fill=colorFOMML!30, draw=colorFOMML}, very thin, boxplot, boxplot/draw position=\pos]
+				table[y index=#1]
+				{navier_stokes/ml/fom_output_ml_nn/drag_error_statistics.dat};
+			}
+			\nextgroupplot[title={\PODML (DNN)}, xtick={0,10,...,30}, ylabel={rel.\ state error}, ymin=1e-3, ytick={1e-3,1e-2,1e-1,1e0}]
+			\pgfplotsinvokeforeach{0,...,29}{
+				\pgfmathtruncatemacro{\pos}{#1+1}
+				\addplot+[fill=colorPODML!30, draw=colorPODML, mark=*, mark options={scale=0.5, fill=colorPODML!30, draw=colorPODML}, very thin, boxplot, boxplot/draw position=\pos]
+				table[y index=#1]
+				{navier_stokes/ml/fom_pod_state_output_ml_nn/solution_error_statistics.dat};
+			}
+			\nextgroupplot[title={\PODDEIMML (DNN)}, ylabel={}, xtick={0,50,...,200}, ymin=1e-3, ytick={1e-3,1e-2,1e-1,1e0}]
+			\pgfplotsinvokeforeach{0,...,19}{
+				\pgfmathtruncatemacro{\pos}{(#1+1)*10}
+				\addplot+[fill=colorPODDEIMML!30, draw=colorPODDEIMML, mark=*, mark options={scale=0.5, fill=colorPODDEIMML!30, draw=colorPODDEIMML}, very thin, boxplot, boxplot/draw position=\pos, boxplot/box extend=8]
+				table[y index=#1]
+				{navier_stokes/ml/pod_deim_state_output_ml_nn/solution_error_statistics.dat};
+			}
+		\end{groupplot}
+	\end{tikzpicture}
+\end{document}
