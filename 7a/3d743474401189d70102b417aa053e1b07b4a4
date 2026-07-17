@@ -1,0 +1,31 @@
+.pre-commit-config.yaml
+  h_0f8f9341a40674 46
+.github/scripts/build_zenodo_metadata.py
+  s_3f19a6a0beb5e3::t_c071c0c1f33442 1-62
+CITATION.cff
+  s_3f19a6a0beb5e3::t_d1b9821b781539 1-31
+.github/workflows/zenodo-release.yml
+  s_3f19a6a0beb5e3::t_1e3463458f9587 290-298
+  s_3f19a6a0beb5e3::t_97d858e9f4bbd4 1-289,299-349
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "7a3d743474401189d70102b417aa053e1b07b4a4",
+  "prompts": {},
+  "humans": {
+    "h_0f8f9341a40674": {
+      "author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_3f19a6a0beb5e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_090b2276effeNqQ916CgvdKa7u",
+        "model": "unknown"
+      },
+      "human_author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
