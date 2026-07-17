@@ -1,0 +1,16 @@
+README.md
+  h_0f8f9341a40674 148-169
+.pre-commit-config.yaml
+  h_0f8f9341a40674 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "866fbb1fbdda664fde3291270ece2aae0235106f",
+  "prompts": {},
+  "humans": {
+    "h_0f8f9341a40674": {
+      "author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
