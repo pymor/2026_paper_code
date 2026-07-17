@@ -1,0 +1,19 @@
+.pre-commit-config.yaml
+  s_339f07e477a758::t_6accac5314c493 35-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "8410e0a496c72b82b28e725e0a36aab3f68b0e87",
+  "prompts": {},
+  "sessions": {
+    "s_339f07e477a758": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_0907ce90dffedpC4zUZaYIK0f1",
+        "model": "unknown"
+      },
+      "human_author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
