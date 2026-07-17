@@ -43,7 +43,7 @@ repos:
     entry: Filenames must be lowercase with no whitespace
     language: fail
     files: '[\sA-Z]'
-    exclude: 'README\.md|Dockerfile|NOTES\.md|figures/dealII\.png|LICENSE|.LICENSE|REUSE.toml'
+    exclude: 'README\.md|Dockerfile|NOTES\.md|figures/dealII\.png|LICENSE|.LICENSE|REUSE.toml|CITATION\.cff'
 - repo: https://github.com/shellcheck-py/shellcheck-py
   rev: v0.11.0.1
   hooks:

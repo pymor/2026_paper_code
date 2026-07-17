@@ -1,5 +1,5 @@
 ---
-name: 📦
+name: Build and push Docker image
 
 on:
   push:
@@ -31,7 +31,7 @@ env:
 
 jobs:
   build_and_push:
-    name: Build and Push Docker Image
+    name: 📦
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
