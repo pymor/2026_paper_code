@@ -32,6 +32,10 @@ repos:
   rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
   hooks:
   - id: actionlint
+- repo: https://github.com/fsfe/reuse-tool
+  rev: d34775be1b9d604278de31d7bb34133d25b73455  # frozen: v5.0.0
+  hooks:
+  - id: reuse
 - repo: local
   hooks:
   - id: lowercase-no-whitespace-filenames

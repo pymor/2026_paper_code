@@ -1505,4 +1505,3 @@ num_training_mus=10
          lift  rel err = 7.234e-07, lift  abs err = 3.735e-04,
          fom sim time  = 1.136e+03, rom sim time  = 2.420e+01,
          speedup       = 4.696e+01
-

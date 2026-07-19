@@ -160,8 +160,8 @@ appropriate to the type of content:
 Everything else — the repository infrastructure such as the top-level Bash
 scripts (`*.bash`), the Docker setup ([docker/](docker/)), the GitHub Actions
 workflows ([.github/](.github/)), the test suite ([tests/](tests/)) and the
-configuration/lock files — is released under the **MIT License**; see the
-top-level [LICENSE](LICENSE).
+configuration/lock files — is also released under **BSD-2-Clause**, the same
+license as the code; see the top-level [LICENSE](LICENSE).
 
 The `code/` license matches that of [pyMOR](https://github.com/pymor/pymor),
 on which this code builds. Some files under `figures/` are third-party logos or
