@@ -1,0 +1,18 @@
+Number of DMD modes: 15
+Continuous-time DMD eigenvalues: [ 4.14290278e-05  +0.j          1.00677786e-03 +19.01378589j
+  1.00677786e-03 -19.01378589j -7.14753074e-05 +38.02740953j
+ -7.14753074e-05 -38.02740953j  1.48932285e-03 -57.04339882j
+  1.48932285e-03 +57.04339882j -2.66764056e-03 +76.06452344j
+ -2.66764056e-03 -76.06452344j -2.48595255e-03 +95.07801866j
+ -2.48595255e-03 -95.07801866j  1.38483196e-02+114.21633074j
+  1.38483196e-02-114.21633074j -8.89301600e-03+133.15220044j
+ -8.89301600e-03-133.15220044j]
+   1 modes: state=2.3990e-01  drag=7.6704e-03  lift=9.9953e-01
+   3 modes: state=5.1132e-02  drag=7.7457e-03  lift=4.7968e-03
+   5 modes: state=2.8965e-02  drag=1.5020e-04  lift=4.2319e-03
+   7 modes: state=1.1667e-02  drag=1.1385e-04  lift=1.3094e-03
+   9 modes: state=7.5538e-03  drag=9.1183e-05  lift=1.2305e-03
+  11 modes: state=3.7882e-03  drag=9.2910e-05  lift=9.8274e-04
+  13 modes: state=2.4793e-03  drag=9.3839e-05  lift=1.0590e-03
+  15 modes: state=1.4374e-03  drag=9.3467e-05  lift=1.0529e-03
+Done! Results saved to /home/srave_01/2026_paper_code/output/navier_stokes/dmd
