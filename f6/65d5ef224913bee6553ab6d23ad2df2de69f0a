@@ -1,0 +1,19 @@
+.actrc
+  s_339f07e477a758::t_bcd88ee9b9b76a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "f665d5ef224913bee6553ab6d23ad2df2de69f0a",
+  "prompts": {},
+  "sessions": {
+    "s_339f07e477a758": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_0907ce90dffedpC4zUZaYIK0f1",
+        "model": "unknown"
+      },
+      "human_author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
