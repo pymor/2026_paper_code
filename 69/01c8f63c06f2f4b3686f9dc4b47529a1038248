@@ -1,0 +1,14 @@
+tests/test_msd_chain.py
+  h_0f8f9341a40674 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "6901c8f63c06f2f4b3686f9dc4b47529a1038248",
+  "prompts": {},
+  "humans": {
+    "h_0f8f9341a40674": {
+      "author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
