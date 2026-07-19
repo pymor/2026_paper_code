@@ -45,7 +45,8 @@ bash 02_generate_output_from_code.bash
 
 to re-generate new [output/](output/) data.
 
-> Note, that this requires a significant amount of time and memory!
+> Note, that we're running all experiments sequentially with MKL compatibility flags for numerical reproducability (see the [02_generate_output_from_code.bash](02_generate_output_from_code.bash) script).
+> Running them required around 51GB of memory and 150h of time on our target hardware (see for instance [figures/NOTES.md](figures/NOTES.md))!
 
 ## Getting started
 
