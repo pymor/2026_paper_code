@@ -1,0 +1,37 @@
+.pre-commit-config.yaml
+  h_0f8f9341a40674 46
+.github/scripts/build_zenodo_metadata.py
+  s_3f19a6a0beb5e3::t_c071c0c1f33442 1-16,18-41,42-61
+  s_3f19a6a0beb5e3::t_2990cb059cdcb5 17
+CITATION.cff
+  s_3f19a6a0beb5e3::t_d1b9821b781539 1-31
+.github/workflows/zenodo-release.yml
+  s_3f19a6a0beb5e3::t_1e3463458f9587 325-333
+  s_3f19a6a0beb5e3::t_97d858e9f4bbd4 1-25,32-53,54-164,165-171,172-194,239-241,246-324,334-378,379
+  h_0f8f9341a40674 202-205
+  s_3f19a6a0beb5e3::t_a48d92f4b655fa 26-31
+  s_3f19a6a0beb5e3::t_ec5768b8ceaec1 195-201,206-238,242-245
+.gitignore
+  s_3f19a6a0beb5e3::t_7048d192f9a6a4 6-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "aaacf2e36b7a7f0186cb350e83afab73dcd09c1a",
+  "prompts": {},
+  "humans": {
+    "h_0f8f9341a40674": {
+      "author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_3f19a6a0beb5e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_090b2276effeNqQ916CgvdKa7u",
+        "model": "unknown"
+      },
+      "human_author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
