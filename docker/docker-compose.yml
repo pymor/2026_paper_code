@@ -5,6 +5,8 @@ services:
     hostname: 2026_paper_code_docker
     environment:
     - CI=${CI:-0}
+    - QUICKTEST=${QUICKTEST:-0}
+    - VERBOSE=${VERBOSE:-0}
     build:
       context: ..
       dockerfile: docker/Dockerfile

@@ -4,3 +4,4 @@ __pycache__
 *.ipynb
 .ipynb_checkpoints
 .secrets
+02_generate_output_from_code.log
