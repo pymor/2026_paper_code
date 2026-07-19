@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler
+# SPDX-License-Identifier: BSD-2-Clause
+---
+cff-version: 1.2.0
+message: If you use this software, please cite it using these metadata.
+title: "Data-Driven Model Order Reduction with pyMOR (companion code)"
+abstract: >-
+  Companion code, computed output data and figure sources for the publication
+  "Data-Driven Model Order Reduction with pyMOR" (2026).
+type: software
+authors:
+- family-names: Kleikamp
+  given-names: Hendrik
+  orcid: https://orcid.org/0000-0003-1264-5941
+- family-names: Mlinarić
+  given-names: Petar
+  orcid: https://orcid.org/0000-0002-9437-7698
+- family-names: Rave
+  given-names: Stephan
+  orcid: https://orcid.org/0000-0003-0439-7212
+- family-names: Schindler
+  given-names: Felix
+  orcid: https://orcid.org/0000-0003-1582-7118
+license: BSD-2-Clause
+repository-code: https://github.com/pymor/2026_paper_code
+keywords:
+- model order reduction
+- pyMOR
+- reduced basis
+- data-driven
+- reproducible research

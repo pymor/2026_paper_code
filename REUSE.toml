@@ -8,12 +8,12 @@ SPDX-PackageDownloadLocation = "https://github.com/pymor/2026_pymor_paper_code"
 # overrides are declared afterwards so they take precedence.
 
 # --- Repository infrastructure: Bash scripts, Docker, GitHub workflows, tests,
-#     config/lock files, top-level docs -> MIT (default bucket) ----------------
+#     config/lock files, top-level docs -> BSD-2-Clause (default bucket) -------
 [[annotations]]
 path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Hendrik Kleikamp, Petar Mlinarić, Stephan Rave, Felix Schindler"
-SPDX-License-Identifier = "MIT"
+SPDX-License-Identifier = "BSD-2-Clause"
 
 # --- Python source code -> BSD-2-Clause (matches pyMOR) ----------------------
 [[annotations]]

@@ -27,10 +27,6 @@ if CI:
     ML_NUM_ROM_TRAINING_MUS = 4
     ML_TIME_SUBSAMPLE = 2
     ML_ONLY_FINAL = True
-    ML_METHODS = [
-        ('vkoga', True),
-        ('nn', False),
-    ]
     ML_NN_EPOCHS = 10
 
 else:
@@ -54,12 +50,13 @@ else:
     ML_NUM_ROM_TRAINING_MUS = 200  # additional training mus for ROM-based ML
     ML_TIME_SUBSAMPLE = 10  # subsample every Nth time step for time_vectorized=False (NN)
     ML_ONLY_FINAL = False  # skip intermediate training sizes, only evaluate with all data
-    ML_METHODS = [
-        ('vkoga', True),   # (method, time_vectorized)
-        ('nn', False),
-        ('gpr', True),
-    ]
     ML_NN_EPOCHS = 1000
+
+ML_METHODS = [
+    ('vkoga', True),   # (method, time_vectorized)
+    ('nn', False),
+    ('gpr', True),
+]
 
 parameters = Parameters({'mu': 1})
 parameter_space = parameters.space(PARAMETER_RANGE)

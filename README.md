@@ -45,7 +45,8 @@ bash 02_generate_output_from_code.bash
 
 to re-generate new [output/](output/) data.
 
-> Note, that this requires a significant amount of time and memory!
+> Note, that we're running all experiments sequentially with MKL compatibility flags for numerical reproducability (see the [02_generate_output_from_code.bash](02_generate_output_from_code.bash) script).
+> Running them required around 51GB of memory and 150h of time on our target hardware (see for instance [figures/NOTES.md](figures/NOTES.md))!
 
 ## Getting started
 
@@ -160,8 +161,8 @@ appropriate to the type of content:
 Everything else — the repository infrastructure such as the top-level Bash
 scripts (`*.bash`), the Docker setup ([docker/](docker/)), the GitHub Actions
 workflows ([.github/](.github/)), the test suite ([tests/](tests/)) and the
-configuration/lock files — is released under the **MIT License**; see the
-top-level [LICENSE](LICENSE).
+configuration/lock files — is also released under **BSD-2-Clause**, the same
+license as the code; see the top-level [LICENSE](LICENSE).
 
 The `code/` license matches that of [pyMOR](https://github.com/pymor/pymor),
 on which this code builds. Some files under `figures/` are third-party logos or

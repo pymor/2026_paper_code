@@ -1,0 +1,379 @@
+---
+name: Zenodo release
+
+# Publish a release of this repository to Zenodo.
+#
+# This workflow runs in two modes:
+#   * pull_request -> a NON-publishing SANDBOX dry run that creates a draft
+#     deposition, verifies the whole flow (auth, archive, metadata, upload),
+#     then discards the draft. It never publishes and never touches production.
+#   * workflow_dispatch -> a real release. Trigger it from the GitHub UI
+#     (Actions -> "Zenodo release" -> "Run workflow") once the results are in.
+#     The "Use Zenodo sandbox" toggle chooses sandbox vs production, and
+#     "publish" chooses draft vs published.
+#
+# It archives the full repository (identical to the GitHub source tarball, via
+# `git archive`) at the chosen git ref (defaults to `main`) and uploads it to
+# Zenodo through the REST API. Metadata is derived from CITATION.cff so there is
+# a single source of truth.
+#
+# Required repository secrets:
+#   ZENODO_SANDBOX_TOKEN  - personal access token from sandbox.zenodo.org
+#   ZENODO_TOKEN          - personal access token from zenodo.org
+# Both need the `deposit:write` and `deposit:actions` scopes.
+#
+# Concept-DOI versioning:
+#   All releases are grouped under ONE Zenodo concept DOI automatically. The
+#   workflow looks up previously published depositions by the EXACT `title` in
+#   CITATION.cff: none found -> fresh record (first release); one found -> a new
+#   version of it. There is no manual deposition id to track.
+#   IMPORTANT: never change `title` in CITATION.cff once published, or the next
+#   release will start a separate concept DOI instead of a new version.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref (branch, tag or SHA) to archive and release
+        required: true
+        type: string
+        default: main
+      version:
+        description: >-
+          Optional version label for Zenodo metadata. Defaults to the short
+          commit SHA of the archived ref.
+        required: false
+        type: string
+      use_sandbox:
+        description: Use Zenodo sandbox (test DOIs, nothing permanent)
+        required: true
+        type: boolean
+        default: true
+      publish:
+        description: >-
+          Actually publish (irreversible on production!). Untick to only create
+          a draft deposition you can review on Zenodo before publishing by hand.
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zenodo_release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Archive and deposit to Zenodo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash -euo pipefail {0}
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+      with:
+        ref: ${{ inputs.ref }}
+        # Full history so `git archive` and SHA resolution work for any ref.
+        fetch-depth: 0
+
+    - name: Resolve run mode
+      id: mode
+      env:
+        EVENT: ${{ github.event_name }}
+        USE_SANDBOX_INPUT: ${{ inputs.use_sandbox }}
+        PUBLISH_INPUT: ${{ inputs.publish }}
+      run: |
+        # Only a manual dispatch may target production or publish. Any other
+        # event (PR) is forced to a non-publishing sandbox dry run so it can
+        # never mint a real DOI or touch the concept record.
+        if [[ "${EVENT}" == "workflow_dispatch" ]]; then
+          use_sandbox="${USE_SANDBOX_INPUT}"
+          publish="${PUBLISH_INPUT}"
+        else
+          use_sandbox="true"
+          publish="false"
+        fi
+        {
+          echo "use_sandbox=${use_sandbox}"
+          echo "publish=${publish}"
+          echo "dry_run=$([[ "${EVENT}" == "workflow_dispatch" ]] && echo false || echo true)"
+        } >>"${GITHUB_OUTPUT}"
+
+    - name: Resolve Zenodo endpoint and token
+      id: env
+      env:
+        USE_SANDBOX: ${{ steps.mode.outputs.use_sandbox }}
+        SANDBOX_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
+        PROD_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+      run: |
+        if [[ "${USE_SANDBOX}" == "true" ]]; then
+          echo "base=https://sandbox.zenodo.org" >>"${GITHUB_OUTPUT}"
+          echo "html_base=https://sandbox.zenodo.org" >>"${GITHUB_OUTPUT}"
+          token="${SANDBOX_TOKEN}"
+          echo ":: Targeting Zenodo SANDBOX (test DOIs)."
+        else
+          echo "base=https://zenodo.org" >>"${GITHUB_OUTPUT}"
+          echo "html_base=https://zenodo.org" >>"${GITHUB_OUTPUT}"
+          token="${PROD_TOKEN}"
+          echo ":: Targeting Zenodo PRODUCTION (permanent DOIs)."
+        fi
+        if [[ -z "${token}" ]]; then
+          echo "::error::Zenodo token secret is empty. Set ZENODO_SANDBOX_TOKEN / ZENODO_TOKEN." >&2
+          exit 1
+        fi
+        echo "::add-mask::${token}"
+        echo "token=${token}" >>"${GITHUB_OUTPUT}"
+
+    - name: Build repository archive (git tarball)
+      id: archive
+      env:
+        VERSION_INPUT: ${{ inputs.version }}
+      run: |
+        repo="${GITHUB_REPOSITORY##*/}"
+        sha="$(git rev-parse HEAD)"
+        short_sha="$(git rev-parse --short HEAD)"
+        version="${VERSION_INPUT:-${short_sha}}"
+        slug="${version//[^A-Za-z0-9._-]/_}"
+        archive="${repo}-${slug}.tar.gz"
+        # `git archive` reproduces exactly the GitHub source tarball: every
+        # tracked file (code/, output/, figures/, tests/, .github/, all
+        # licenses, README, bash infra) and nothing untracked/ignored.
+        git archive --format=tar.gz --prefix="${repo}-${slug}/" -o "${archive}" HEAD
+        echo ":: Built ${archive} from ${sha} ($(du -h "${archive}" | cut -f1))"
+        {
+          echo "path=${archive}"
+          echo "name=${archive}"
+          echo "sha=${sha}"
+          echo "version=${version}"
+        } >>"${GITHUB_OUTPUT}"
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b  # v8.1.0
+
+    - name: Build Zenodo metadata from CITATION.cff
+      id: meta
+      run: |
+        uv run .github/scripts/build_zenodo_metadata.py \
+          "${{ steps.archive.outputs.version }}" \
+          "${{ steps.archive.outputs.sha }}"
+
+    - name: Create or version the deposition
+      id: deposit
+      env:
+        BASE: ${{ steps.env.outputs.base }}
+        TOKEN: ${{ steps.env.outputs.token }}
+      run: |
+        auth=(-H "Authorization: Bearer ${TOKEN}")
+        json=(-H "Content-Type: application/json")
+
+        req() {
+          # req METHOD URL [DATA] -> body on stdout, fails on >=400
+          local method="$1" url="$2" data="${3:-}"
+          local out status
+          if [[ -n "${data}" ]]; then
+            out="$(curl -sS -w '\n%{http_code}' -X "${method}" "${auth[@]}" "${json[@]}" --data "${data}" "${url}")"
+          else
+            out="$(curl -sS -w '\n%{http_code}' -X "${method}" "${auth[@]}" "${url}")"
+          fi
+          status="${out##*$'\n'}"
+          body="${out%$'\n'*}"
+          if (( status >= 400 )); then
+            echo "::error::Zenodo API ${method} ${url} -> HTTP ${status}" >&2
+            echo "${body}" >&2
+            return 1
+          fi
+          printf '%s' "${body}"
+        }
+
+        # ---------------------------------------------------------------------
+        # RECORD IDENTITY DEPENDS ENTIRELY ON THE EXACT `title` IN CITATION.cff
+        # ---------------------------------------------------------------------
+        # This workflow keeps every release grouped under ONE Zenodo concept DOI
+        # by looking up previously published depositions whose title EXACTLY
+        # matches `title` in CITATION.cff. There is no stored deposition id.
+        #
+        # (Otherwise we woulnd need to store separate deposition ids for the
+        # sandbox and production environment in tex repo, and also update them
+        # after each publishing.)
+        #
+        # CONSEQUENCE: the `title` field in CITATION.cff is the record's identity.
+        #   * Do NOT change `title` once the first release is published. Any edit
+        #     (even whitespace or punctuation) makes the lookup miss the existing
+        #     record, and the next release starts a SEPARATE concept DOI instead
+        #     of a new version of the existing one.
+        #   * The lookup is per Zenodo account/environment (sandbox vs production
+        #     are independent), so each environment bootstraps on its first run.
+        #   * If two distinct concept records ever share the exact title, the run
+        #     fails on purpose rather than guessing which one to version.
+        # ---------------------------------------------------------------------
+        title="$(jq -r '.metadata.title' zenodo-metadata.json)"
+        echo ":: Resolving Zenodo record by exact title: ${title}"
+
+        # Zenodo search is fuzzy, so over-fetch then filter for an exact title
+        # match client-side. --data-urlencode builds the ?q= safely.
+        hits="$(curl -sS -G "${auth[@]}" \
+          --data-urlencode "q=title:\"${title}\"" \
+          --data-urlencode "status=published" \
+          --data-urlencode "sort=-mostrecent" \
+          --data-urlencode "size=100" \
+          "${BASE}/api/deposit/depositions")"
+
+        matches="$(echo "${hits}" | jq --arg t "${title}" '[.[] | select(.title == $t)]')"
+        n_concepts="$(echo "${matches}" | jq '[.[].conceptrecid] | unique | length')"
+
+        if [[ "${n_concepts}" -eq 0 ]]; then
+          echo ":: No existing record found -> creating a fresh deposition (new concept DOI)."
+          deposition="$(req POST "${BASE}/api/deposit/depositions" '{}')"
+        elif [[ "${n_concepts}" -eq 1 ]]; then
+          latest_id="$(echo "${matches}" | jq -r 'sort_by(.id) | last | .id')"
+          concept="$(echo "${matches}" | jq -r '.[0].conceptrecid')"
+          echo ":: Found existing record (concept ${concept}) -> new version of deposition ${latest_id}."
+          newver="$(req POST "${BASE}/api/deposit/depositions/${latest_id}/actions/newversion")"
+          draft_url="$(echo "${newver}" | jq -r '.links.latest_draft')"
+          deposition="$(req GET "${draft_url}")"
+        else
+          echo "::error::Ambiguous: title '${title}' matches multiple concept records:" >&2
+          echo "${matches}" | jq -r '[.[].conceptrecid] | unique | .[]' >&2
+          echo "::error::Two records share this exact title on Zenodo. Resolve by hand in the Zenodo UI." >&2
+          exit 1
+        fi
+
+        dep_id="$(echo "${deposition}" | jq -r '.id')"
+        bucket="$(echo "${deposition}" | jq -r '.links.bucket')"
+        echo ":: Deposition id ${dep_id}"
+        echo "id=${dep_id}" >>"${GITHUB_OUTPUT}"
+        echo "bucket=${bucket}" >>"${GITHUB_OUTPUT}"
+
+    - name: Remove stale files from draft (new versions carry old files over)
+      env:
+        BASE: ${{ steps.env.outputs.base }}
+        TOKEN: ${{ steps.env.outputs.token }}
+        DEP_ID: ${{ steps.deposit.outputs.id }}
+      run: |
+        files="$(curl -sS -H "Authorization: Bearer ${TOKEN}" \
+          "${BASE}/api/deposit/depositions/${DEP_ID}/files")"
+        echo "${files}" | jq -r '.[].id' | while read -r fid; do
+          [[ -z "${fid}" ]] && continue
+          echo ":: Deleting carried-over file ${fid}"
+          curl -sS -X DELETE -H "Authorization: Bearer ${TOKEN}" \
+            "${BASE}/api/deposit/depositions/${DEP_ID}/files/${fid}" >/dev/null
+        done
+
+    - name: Upload archive
+      env:
+        TOKEN: ${{ steps.env.outputs.token }}
+        BUCKET: ${{ steps.deposit.outputs.bucket }}
+        ARCHIVE: ${{ steps.archive.outputs.path }}
+        ARCHIVE_NAME: ${{ steps.archive.outputs.name }}
+      run: |
+        echo ":: Uploading ${ARCHIVE_NAME} to bucket ..."
+        curl -sS --fail-with-body -X PUT \
+          -H "Authorization: Bearer ${TOKEN}" \
+          --upload-file "${ARCHIVE}" \
+          "${BUCKET}/${ARCHIVE_NAME}" | jq '{key, size, checksum}'
+
+    - name: Attach metadata
+      env:
+        BASE: ${{ steps.env.outputs.base }}
+        TOKEN: ${{ steps.env.outputs.token }}
+        DEP_ID: ${{ steps.deposit.outputs.id }}
+      run: |
+        curl -sS --fail-with-body -X PUT \
+          -H "Authorization: Bearer ${TOKEN}" \
+          -H "Content-Type: application/json" \
+          --data @zenodo-metadata.json \
+          "${BASE}/api/deposit/depositions/${DEP_ID}" | jq '.metadata.title, .state'
+
+    - name: Publish (optional)
+      id: publish
+      if: ${{ steps.mode.outputs.publish == 'true' }}
+      env:
+        BASE: ${{ steps.env.outputs.base }}
+        TOKEN: ${{ steps.env.outputs.token }}
+        DEP_ID: ${{ steps.deposit.outputs.id }}
+      run: |
+        echo ":: Publishing deposition ${DEP_ID} (irreversible) ..."
+        published="$(curl -sS --fail-with-body -X POST \
+          -H "Authorization: Bearer ${TOKEN}" \
+          "${BASE}/api/deposit/depositions/${DEP_ID}/actions/publish")"
+        doi="$(echo "${published}" | jq -r '.doi')"
+        concept="$(echo "${published}" | jq -r '.conceptdoi // "n/a"')"
+        echo "doi=${doi}" >>"${GITHUB_OUTPUT}"
+        echo "concept=${concept}" >>"${GITHUB_OUTPUT}"
+
+    - name: Discard dry-run draft
+      if: ${{ always() && steps.deposit.outputs.id && steps.mode.outputs.dry_run == 'true' }}
+      env:
+        BASE: ${{ steps.env.outputs.base }}
+        TOKEN: ${{ steps.env.outputs.token }}
+        DEP_ID: ${{ steps.deposit.outputs.id }}
+      run: |
+        # A PR dry run proves the whole flow against the sandbox but must leave
+        # nothing behind: delete the unpublished draft deposition.
+        echo ":: Discarding sandbox dry-run draft ${DEP_ID} ..."
+        curl -sS -X DELETE -H "Authorization: Bearer ${TOKEN}" \
+          "${BASE}/api/deposit/depositions/${DEP_ID}" >/dev/null
+        echo ":: Sandbox dry run verified and cleaned up."
+
+    - name: Report failure
+      if: ${{ failure() }}
+      run: |
+        {
+          echo "# Zenodo release failed"
+          echo ""
+          echo "The release workflow did not complete. Check the failed step's logs above."
+        } >>"${GITHUB_STEP_SUMMARY}"
+
+    - name: Summary
+      if: ${{ success() }}
+      env:
+        HTML_BASE: ${{ steps.env.outputs.html_base }}
+        DRY_RUN: ${{ steps.mode.outputs.dry_run }}
+        DEP_ID: ${{ steps.deposit.outputs.id }}
+        REF: ${{ inputs.ref }}
+        SHA: ${{ steps.archive.outputs.sha }}
+        VERSION: ${{ steps.archive.outputs.version }}
+        SANDBOX: ${{ steps.mode.outputs.use_sandbox }}
+        PUBLISHED: ${{ steps.mode.outputs.publish }}
+        DOI: ${{ steps.publish.outputs.doi }}
+        CONCEPT: ${{ steps.publish.outputs.concept }}
+      run: |-
+        {
+          echo "# Zenodo release"
+          echo ""
+          echo "| Field | Value |"
+          echo "| --- | --- |"
+          echo "| Target | $([[ "${SANDBOX}" == "true" ]] && echo Sandbox || echo Production) |"
+          echo "| Ref | ${REF:-$SHA} |"
+          echo "| Commit | ${SHA} |"
+          echo "| Version | ${VERSION} |"
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            echo "| Mode | **PR dry run** (draft created, verified, discarded) |"
+          else
+            echo "| Deposition id | ${DEP_ID} |"
+            echo "| Deposition page | ${HTML_BASE}/deposit/${DEP_ID} |"
+            if [[ "${PUBLISHED}" == "true" ]]; then
+              echo "| Version DOI | ${DOI} |"
+              echo "| Concept DOI | ${CONCEPT} |"
+            else
+              echo "| State | **DRAFT** (not published) |"
+            fi
+          fi
+        } >>"${GITHUB_STEP_SUMMARY}"
+
+        if [[ "${DRY_RUN}" == "true" ]]; then
+          echo ""
+          echo ":: PR dry run: sandbox deposition flow verified end-to-end and cleaned up."
+        elif [[ "${PUBLISHED}" != "true" ]]; then
+          echo ""
+          echo ":: Draft created but NOT published."
+          echo ":: Review it at ${HTML_BASE}/deposit/${DEP_ID} and publish there,"
+          echo ":: or re-run with 'publish' ticked."
+        fi
