@@ -3,11 +3,11 @@
 The PDF files in this directory (and this file) were generated
 in the following environment
 
-- **Generated**: ...
-- **Git**: ...
-- **CPU**: ...
-- **Memory**: ...
-- **Machine**: ...
+- **Generated**: `2026-07-19T11:44:42Z`
+- **Git**: `f8d17d2d (dirty)`
+- **CPU**: `Intel(R) Xeon(R) Gold 6254 CPU @ 3.10GHz`
+- **Memory**: `251 GB`
+- **Machine**: `MYRI (x86_64)`
 
 by running:
 
