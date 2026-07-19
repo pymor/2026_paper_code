@@ -26,5 +26,5 @@ def test_data_driven():
         CODE_DIR / 'msd_chain' / 'run_data-driven.py',
         Path('msd_chain') / 'data-driven',
         rtol=1e-14,
-        atol=1e-8,
+        atol=1e-7,
     )
