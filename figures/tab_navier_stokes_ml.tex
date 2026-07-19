@@ -41,7 +41,7 @@
 \newcommand{\MLResultsRowSec}[1]{%
 	 \ifthenelse{\equal{\csname #1FOMMLVKOGA\endcsname}{0}}{$\ll1$s}{\csname #1FOMMLVKOGA\endcsname \ifthenelse{\equal{\csname #1FOMMLVKOGA\endcsname}{\string -}}{}{s}} &
 	\csname #1FOMMLNN\endcsname \ifthenelse{\equal{\csname #1FOMMLNN\endcsname}{\string -}}{}{s} &
-	\csname #1FOMMLGPR\endcsname \ifthenelse{\equal{\csname #1FOMMLGPR\endcsname}{\string -}}{}{s} &
+	 \ifthenelse{\equal{\csname #1FOMMLGPR\endcsname}{0}}{$\ll1$s}{\csname #1FOMMLGPR\endcsname \ifthenelse{\equal{\csname #1FOMMLGPR\endcsname}{\string -}}{}{s}} &
 	\csname #1FOMPODVKOGA\endcsname \ifthenelse{\equal{\csname #1FOMPODVKOGA\endcsname}{\string -}}{}{s} &
 	\csname #1FOMPODNN\endcsname \ifthenelse{\equal{\csname #1FOMPODNN\endcsname}{\string -}}{}{s} &
 	\csname #1FOMPODGPR\endcsname \ifthenelse{\equal{\csname #1FOMPODGPR\endcsname}{\string -}}{}{s} &
