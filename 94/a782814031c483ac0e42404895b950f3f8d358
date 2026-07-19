@@ -1,0 +1,30 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "94a782814031c483ac0e42404895b950f3f8d358",
+  "prompts": {},
+  "humans": {
+    "h_0f8f9341a40674": {
+      "author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_339f07e477a758": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_0907ce90dffedpC4zUZaYIK0f1",
+        "model": "unknown"
+      },
+      "human_author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    },
+    "s_3f19a6a0beb5e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_090b2276effeNqQ916CgvdKa7u",
+        "model": "unknown"
+      },
+      "human_author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
