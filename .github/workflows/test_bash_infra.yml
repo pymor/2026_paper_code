@@ -1,5 +1,5 @@
 ---
-name: Test Bash infrastructure
+name: Bash
 
 on:
   push:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   run_natively:
-    name: 🛠 (natively)
+    name: 🛠 (native bash infra tests)
     runs-on: ubuntu-latest
     timeout-minutes: 25  # something is off if we need more than this
     defaults:
@@ -60,7 +60,7 @@ jobs:
         CI=1 bash 02_generate_output_from_code.bash
 
   run_dockerised:
-    name: 🐳 (dockerised)
+    name: 🐳 (dockerised bash infra tests)
     runs-on: ubuntu-latest
     timeout-minutes: 25  # something is off if we need more than this
     defaults:

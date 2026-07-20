@@ -1,5 +1,5 @@
 ---
-name: Zenodo release
+name: Zenodo
 
 # Publish a release of this repository to Zenodo.
 #
@@ -68,7 +68,7 @@ concurrency:
 
 jobs:
   release:
-    name: Archive and deposit to Zenodo
+    name: 🏛 (archive and deposit to Zenodo)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
