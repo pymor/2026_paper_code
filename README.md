@@ -13,6 +13,8 @@ by
 - Stephan Rave (<https://orcid.org/0000-0003-0439-7212>)
 - Felix Schindler (<https://orcid.org/0000-0003-1582-7118>)
 
+[![DOI](https://sandbox.zenodo.org/badge/DOI/10.5072/zenodo.568476.svg)](https://handle.test.datacite.org/10.5072/zenodo.568476) [![REUSE status](https://api.reuse.software/badge/github.com/pymor/2026_paper_code)](https://api.reuse.software/info/github.com/pymor/2026_paper_code)
+
 ## Reproducing results from the paper
 
 ### Generating the figures and tables
@@ -46,7 +48,8 @@ bash 02_generate_output_from_code.bash
 to re-generate new [output/](output/) data.
 
 > Note, that we're running all experiments sequentially with MKL compatibility flags for numerical reproducability (see the [02_generate_output_from_code.bash](02_generate_output_from_code.bash) script).
-> Running them required around 51GB of memory and 150h of time on our target hardware (see for instance [figures/NOTES.md](figures/NOTES.md))!
+> Running them required around 52GB of memory and 150h of time on our target hardware (see for instance [figures/NOTES.md](figures/NOTES.md))!
+> See [the section on quick tests](#quick-tests) on how to run coarse experiments with lower requirements.
 
 ## Getting started
 
@@ -146,6 +149,40 @@ docker compose -f docker/docker-compose.yml run --rm dev COMMAND
 
 This will mount the projects directory inside the container, source the env and run `COMMAND`.
 Sourcing the `01_activate_env.bash` is thus _not_ required in this execution mode.
+
+## Quick tests
+
+We support running coarse experiments with `QUICKTEST=1` to roughly reproduce the behaviour of the `code/` with lower compute requirements.
+
+> Note: this required around 2GB of memory and 1.5h of time on a consumer Notebook with a 12th Gen Intel(R) Core(TM) i7-12800H CPU.
+
+- In [native mode](#native-execution):
+
+   ```bash
+   source 01_activate_env.bash
+   QUICKTEST=1 bash 02_generate_output_from_code.bash
+   QUICKTEST=1 bash 03_generate_figures_from_output.bash
+   ```
+
+- In [dockerised mode](#dockerised-execution):
+
+   ```bash
+   QUICKTEST=1 docker compose -f docker/docker-compose.yml run --rm dev bash 02_generate_output_from_code.bash
+   QUICKTEST=1 docker compose -f docker/docker-compose.yml run --rm dev bash 03_generate_figures_from_output.bash
+   ```
+
+This should leave you with `output/` and `figures/` that display a similar behaviour to the published ones.
+
+> Note that there are significant differences in some figures:
+>
+> - figures/fig_dmd_evals_errors.pdf might not reproduce the eigenvalues
+> - figures/fig_solution_outputs.pdf suffers from the shorter `T=0.5` (as opposed to `T=8`)
+>
+> Also note that running the quick tests will change the existing `output/` and `figures/` and add new files (due to changed filenames).
+> To discard these changes and revert back to the reference state, use:
+>
+> - `git restore output figures`
+> - `git clean -xdf output figures`
 
 ## License
 

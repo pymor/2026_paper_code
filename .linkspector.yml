@@ -7,7 +7,6 @@ useGitIgnore: true
 ignorePatterns:
 - pattern: '^mailto:'
 - pattern: '^meta/index'
-- pattern: '^https://github\.com/pymor/2025_pymor_paper/.*'  # Site not publicly available
-- pattern: '^https://github\.com/pymor/2026_paper_code.*'  # Site not publicly available
+- pattern: '^https://handle\.test\.datacite\.org/10.5072/zenodo\.568476'  # gives a 404
 timeout: 10000
 retryCount: 3
