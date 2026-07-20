@@ -1,0 +1,34 @@
+.github/workflows/docker-publish.yml
+  h_0f8f9341a40674 34
+.github/workflows/zenodo-release.yml
+  s_90bea158db788c::t_cc245c1ef10437 71
+.github/workflows/test_figure_generation.yml
+  h_0f8f9341a40674 2,21,117
+.github/workflows/governance.yml
+  h_0f8f9341a40674 2,16
+.github/workflows/test_python_code.yml
+  h_0f8f9341a40674 2,21,79
+.github/workflows/test_bash_infra.yml
+  h_0f8f9341a40674 2,21,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "b40a8798934a1ae98aa7d4afd2ef69dfd2efadce",
+  "prompts": {},
+  "humans": {
+    "h_0f8f9341a40674": {
+      "author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_90bea158db788c": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "fcd02a1b-1445-4851-a126-79d119b709bc",
+        "model": "gpt-5.3-codex"
+      },
+      "human_author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
