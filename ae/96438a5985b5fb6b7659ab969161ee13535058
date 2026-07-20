@@ -1,0 +1,22 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "ae96438a5985b5fb6b7659ab969161ee13535058",
+  "prompts": {},
+  "humans": {
+    "h_0f8f9341a40674": {
+      "author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_90bea158db788c": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "fcd02a1b-1445-4851-a126-79d119b709bc",
+        "model": "gpt-5.3-codex"
+      },
+      "human_author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
