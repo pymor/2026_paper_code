@@ -1,5 +1,5 @@
 ---
-name: Governance checks
+name: Governance
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   governance:
-    name: 🩺
+    name: 🩺 (run governance checks)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:

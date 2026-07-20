@@ -1,5 +1,5 @@
 ---
-name: Run Python Tests
+name: Code
 
 on:
   push:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   run_natively:
-    name: 🛠 (natively)
+    name: 🛠 (native Python tests)
     runs-on: ubuntu-latest
     timeout-minutes: 25  # something is off if we need more than this
     defaults:
@@ -76,7 +76,7 @@ jobs:
         delete-on-status: success
 
   run_dockerised:
-    name: 🐳 (dockerised)
+    name: 🐳 (dockerised Python tests)
     runs-on: ubuntu-latest
     timeout-minutes: 25  # something is off if we need more than this
     defaults:

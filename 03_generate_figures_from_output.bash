@@ -36,6 +36,10 @@ fi
 FIGURES_DIR="${SCRIPT_DIR}/figures"
 cd "${FIGURES_DIR}"
 
+if [[ "${QUICKTEST:-0}" == "1" ]]; then
+    log "QUICKTEST=1 detected: figures will use the QUICKTEST output."
+fi
+
 # Collect the default figure targets. This mirrors @default_files in
 # .latexmkrc: all fig_*.tex plus architecture_diagram.tex.
 log "Collecting figure targets..."

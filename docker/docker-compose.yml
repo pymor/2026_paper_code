@@ -5,6 +5,11 @@ services:
     hostname: 2026_paper_code_docker
     environment:
     - CI=${CI:-0}
+    - QUICKTEST=${QUICKTEST:-0}
+    - VERBOSE=${VERBOSE:-0}
+    # Force VTK/pyvista offscreen software rendering so headless PNG generation
+    # does not probe GPU/EGL/X11 and flood the output with "bad X server"/EGL warnings.
+    - VTK_DEFAULT_OPENGL_WINDOW=vtkOSOpenGLRenderWindow
     build:
       context: ..
       dockerfile: docker/Dockerfile

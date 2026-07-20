@@ -3,6 +3,7 @@ import os
 from pymor.parameters.base import Parameters
 
 CI = os.environ.get('CI', '0') == '1'
+QUICKTEST = os.environ.get('QUICKTEST', '0') == '1'
 
 if CI:
     print("CI=1 detected: only running basic test cases!")
@@ -27,6 +28,31 @@ if CI:
     ML_NUM_ROM_TRAINING_MUS = 4
     ML_TIME_SUBSAMPLE = 2
     ML_ONLY_FINAL = True
+    ML_NN_EPOCHS = 10
+
+elif QUICKTEST:
+    print("QUICKTEST=1 detected: only running coarse experiments!")
+
+    T = 0.5
+    REFINE = False
+    DT = 0.0005
+
+    PARAMETER_RANGE = (0.01, 1.)
+
+    MAX_NUM_PODDEIM_TRAINING_MUS = 11
+    MAX_NUM_ML_TRAINING_MUS = 30
+    NUM_DETERMINISTIC_TRAINING_MUS = 6
+    NUM_RANDOM_TRAINING_MUS = MAX_NUM_ML_TRAINING_MUS - NUM_DETERMINISTIC_TRAINING_MUS
+    NUM_TEST_MUS = 20
+
+    POD_TOL = 1e-4
+    HAPOD_SLICES = 2
+
+    ML_INPUT_SCALING = True
+    ML_OUTPUT_SCALING = True
+    ML_NUM_ROM_TRAINING_MUS = 200
+    ML_TIME_SUBSAMPLE = 10
+    ML_ONLY_FINAL = False
     ML_NN_EPOCHS = 10
 
 else:
