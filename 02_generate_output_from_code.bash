@@ -91,7 +91,8 @@ if m > 0:
     time_str = f"{m:02d}m{time_str}"
 if h > 0:
     time_str = f"{h:d}h{time_str}"
-print(f" (took {time_str} and {mem_mib:.0f}MiB)")
+mem_str = f"{mem_mib/1024:.1f}GiB" if mem_mib > 1024 else f"{mem_mib:.0f}MiB"
+print(f" (took {time_str} and {mem_str})")
 sys.exit(proc.returncode)
 PY
 }
