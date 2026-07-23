@@ -1,6 +1,16 @@
 \documentclass[tikz, border=0cm]{standalone}
 \input{figures_preamble}
 
+% In QUICKTEST mode NUM_PODDEIM_TRAINING_MUS_STEP=2, so only the even snapshot
+% counts (2,4,6,8,10) are available; the full run has every count from 2 to 10.
+% Define the list of available snapshot counts accordingly and generate the
+% \addplot commands via \foreach so both modes stay in sync.
+\ifquicktest
+    \def\ntrainlist{2,4,6,8,10}
+\else
+    \def\ntrainlist{2,3,4,5,6,7,8,9,10}
+\fi
+
 \begin{document}
     \begin{tikzpicture}
         \begin{groupplot}[
@@ -20,24 +30,10 @@
            ]
            \addlegendimage{empty legend}
            \addlegendentry{$|\mathcal{S}_{train}|=$}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/svals.dat};
-           \addlegendentry{2}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/svals.dat};
-           \addlegendentry{3}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/svals.dat};
-           \addlegendentry{4}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/svals.dat};
-           \addlegendentry{5}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/svals.dat};
-           \addlegendentry{6}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/svals.dat};
-           \addlegendentry{7}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/svals.dat};
-           \addlegendentry{8}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/svals.dat};
-           \addlegendentry{9}
-           \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/svals.dat};
-           \addlegendentry{10}
+           \foreach \nt in \ntrainlist {%
+               \addplot+[mark=] table[x expr={\lineno + 1}, y index=0]{navier_stokes/pod_deim/ntrain_\nt_tol_1.0e-04/svals.dat};
+               \expandafter\addlegendentry\expandafter{\nt}%
+           }
            \coordinate (c1) at (rel axis cs:0,1);
            \nextgroupplot[
                % legend to name=first,
@@ -48,15 +44,9 @@
                % legend pos={north west},
            ]
            % \pgfplotsset{cycle list shift=1}
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/rel_errs.dat};
+           \foreach \nt in \ntrainlist {%
+               \addplot+[mark=] table[x index=0, y index=1]{navier_stokes/pod_deim/ntrain_\nt_tol_1.0e-04/rel_errs.dat};
+           }
            \nextgroupplot[
                % legend to name=first,
                % legend style={legend columns=10},
@@ -66,15 +56,9 @@
                % legend pos={north west},
            ]
            % \pgfplotsset{cycle list shift=1}
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/rel_errs.dat};
+           \foreach \nt in \ntrainlist {%
+               \addplot+[mark=] table[x index=0, y index=2]{navier_stokes/pod_deim/ntrain_\nt_tol_1.0e-04/rel_errs.dat};
+           }
            \nextgroupplot[
                % legend to name=first,
                % legend style={legend columns=10},
@@ -84,15 +68,9 @@
                % legend pos={north west},
            ]
            % \pgfplotsset{cycle list shift=1}
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/rel_errs.dat};
-           \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/rel_errs.dat};
+           \foreach \nt in \ntrainlist {%
+               \addplot+[mark=] table[x index=0, y index=3]{navier_stokes/pod_deim/ntrain_\nt_tol_1.0e-04/rel_errs.dat};
+           }
            \coordinate (c2) at (rel axis cs:1,1);
         \end{groupplot}
         \coordinate (c3) at ($(c1)!.5!(c2)$);

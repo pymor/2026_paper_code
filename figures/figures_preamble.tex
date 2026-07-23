@@ -2,6 +2,13 @@
 
 \providecommand{\outputdir}{../output}
 
+% QUICKTEST detection: running under luatex, read the QUICKTEST env var directly
+% via Lua and expose it as a LaTeX conditional. This lets figures adapt to the
+% coarser QUICKTEST output (fewer POD-DEIM snapshots, coarser ML eval steps).
+\newif\ifquicktest
+\quicktestfalse
+\directlua{if os.getenv("QUICKTEST") == "1" then tex.print("\string\\quicktesttrue") end}
+
 \usepackage{tikz}
 \usepackage{pgfplots}
 \usepackage{pgfplotstable}

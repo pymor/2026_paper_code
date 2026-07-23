@@ -2,6 +2,17 @@
 \input{figures_preamble}
 \usepgfplotslibrary{statistics}
 
+% In QUICKTEST mode ML_EVAL_STEPS=50 (vs 10), so the POD-DEIM ML solution error
+% statistics only contain 4 evaluated training sizes (50,100,150,200) instead of
+% 20 (10,20,...,200). Adapt the boxplot loop and positions accordingly.
+\ifquicktest
+    \def\poddeimmlmax{3}%  columns 0..3
+    \def\poddeimmlstep{50}%
+\else
+    \def\poddeimmlmax{19}% columns 0..19
+    \def\poddeimmlstep{10}%
+\fi
+
 \begin{document}
 	\begin{tikzpicture}
 		\begin{groupplot}[
@@ -34,8 +45,8 @@
 				{navier_stokes/ml/fom_pod_state_output_ml_vkoga/solution_error_statistics.dat};
 			}
 			\nextgroupplot[title={\PODDEIMML (VKOGA)}, ylabel={}, xtick={0,50,...,200}]
-			\pgfplotsinvokeforeach{0,...,19}{
-				\pgfmathtruncatemacro{\pos}{(#1+1)*10}
+			\pgfplotsinvokeforeach{0,...,\poddeimmlmax}{
+				\pgfmathtruncatemacro{\pos}{(#1+1)*\poddeimmlstep}
 				\addplot+[fill=colorPODDEIMML!30, draw=colorPODDEIMML, mark=*, mark options={scale=0.5, fill=colorPODDEIMML!30, draw=colorPODDEIMML}, very thin, boxplot, boxplot/draw position=\pos, boxplot/box extend=8]
 				table[y index=#1]
 				{navier_stokes/ml/pod_deim_state_output_ml_vkoga/solution_error_statistics.dat};
@@ -56,8 +67,8 @@
 				{navier_stokes/ml/fom_pod_state_output_ml_nn/solution_error_statistics.dat};
 			}
 			\nextgroupplot[title={\PODDEIMML (DNN)}, ylabel={}, xtick={0,50,...,200}, ymin=1e-3, ytick={1e-3,1e-2,1e-1,1e0}]
-			\pgfplotsinvokeforeach{0,...,19}{
-				\pgfmathtruncatemacro{\pos}{(#1+1)*10}
+			\pgfplotsinvokeforeach{0,...,\poddeimmlmax}{
+				\pgfmathtruncatemacro{\pos}{(#1+1)*\poddeimmlstep}
 				\addplot+[fill=colorPODDEIMML!30, draw=colorPODDEIMML, mark=*, mark options={scale=0.5, fill=colorPODDEIMML!30, draw=colorPODDEIMML}, very thin, boxplot, boxplot/draw position=\pos, boxplot/box extend=8]
 				table[y index=#1]
 				{navier_stokes/ml/pod_deim_state_output_ml_nn/solution_error_statistics.dat};
