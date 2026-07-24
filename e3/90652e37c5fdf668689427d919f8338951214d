@@ -1,0 +1,18 @@
+code/navier_stokes/config.py
+  h_0f8f9341a40674 17,33,38,40,44,48,53,59-60,69,85
+code/navier_stokes/run_pod_deim.py
+  h_0f8f9341a40674 12
+code/navier_stokes/run_pod_deim_state_output_ml.py
+  h_0f8f9341a40674 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.13",
+  "base_commit_sha": "e390652e37c5fdf668689427d919f8338951214d",
+  "prompts": {},
+  "humans": {
+    "h_0f8f9341a40674": {
+      "author": "Felix Schindler <107669806+ftschindler@users.noreply.github.com>"
+    }
+  }
+}
