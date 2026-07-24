@@ -9,7 +9,7 @@ from validation_loop import precompute_test_data, test_rom, save_test_results
 from tools.setup_io import format_mu, setup_io, savetxt_with_metadata
 from pod_deim import reduce_pod_deim
 
-NUM_TRAINING_MUS = range(2, config.MAX_NUM_PODDEIM_TRAINING_MUS)
+NUM_TRAINING_MUS = range(2, config.MAX_NUM_PODDEIM_TRAINING_MUS, config.NUM_PODDEIM_TRAINING_MUS_STEP)
 
 BASE_PATH, METADATA = setup_io('navier_stokes/pod_deim')
 

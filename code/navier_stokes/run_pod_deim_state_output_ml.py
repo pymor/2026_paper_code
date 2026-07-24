@@ -24,7 +24,7 @@ else:
 
 # Subsample evaluation indices: every 10th training size, always including the last
 n_train = len(training_mus)
-eval_step = 10
+eval_step = config.ML_EVAL_STEPS
 eval_indices = list(range(eval_step - 1, n_train, eval_step))
 if not eval_indices or eval_indices[-1] != n_train - 1:
     eval_indices.append(n_train - 1)

@@ -17,44 +17,77 @@
     \expandafter\xdef\csname PODDEIMMedianTimeSpeedup#1\endcsname{\MedianTimeSpeedup}%
   }%
 }
-\ReadPODDEIMResults{A}{\outputdir/navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/results.tex}
-\ReadPODDEIMResults{B}{\outputdir/navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/results.tex}
-\ReadPODDEIMResults{C}{\outputdir/navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/results.tex}
-\ReadPODDEIMResults{D}{\outputdir/navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/results.tex}
-\ReadPODDEIMResults{E}{\outputdir/navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/results.tex}
-\ReadPODDEIMResults{F}{\outputdir/navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/results.tex}
-\ReadPODDEIMResults{G}{\outputdir/navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/results.tex}
-\ReadPODDEIMResults{H}{\outputdir/navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/results.tex}
-\ReadPODDEIMResults{I}{\outputdir/navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/results.tex}
-\newcommand{\PODDEIMResultsRow}[1]{%
-    \csname #1A\endcsname &
-    \csname #1B\endcsname &
-    \csname #1C\endcsname &
-    \csname #1D\endcsname &
-    \csname #1E\endcsname &
-    \csname #1F\endcsname &
-    \csname #1G\endcsname &
-    \csname #1H\endcsname &
-    \csname #1I\endcsname
-}
-\newcommand{\PODDEIMResultsRowSec}[1]{%
-    \csname #1A\endcsname s&
-    \csname #1B\endcsname s&
-    \csname #1C\endcsname s&
-    \csname #1D\endcsname s&
-    \csname #1E\endcsname s&
-    \csname #1F\endcsname s&
-    \csname #1G\endcsname s&
-    \csname #1H\endcsname s&
-    \csname #1I\endcsname s
-}
+% In QUICKTEST mode NUM_PODDEIM_TRAINING_MUS_STEP=2, so only the even snapshot
+% counts (2,4,6,8,10) are available; the full run has every count from 2 to 10.
+\ifquicktest
+    \ReadPODDEIMResults{A}{\outputdir/navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{C}{\outputdir/navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{E}{\outputdir/navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{G}{\outputdir/navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{I}{\outputdir/navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/results.tex}
+\else
+    \ReadPODDEIMResults{A}{\outputdir/navier_stokes/pod_deim/ntrain_2_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{B}{\outputdir/navier_stokes/pod_deim/ntrain_3_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{C}{\outputdir/navier_stokes/pod_deim/ntrain_4_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{D}{\outputdir/navier_stokes/pod_deim/ntrain_5_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{E}{\outputdir/navier_stokes/pod_deim/ntrain_6_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{F}{\outputdir/navier_stokes/pod_deim/ntrain_7_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{G}{\outputdir/navier_stokes/pod_deim/ntrain_8_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{H}{\outputdir/navier_stokes/pod_deim/ntrain_9_tol_1.0e-04/results.tex}
+    \ReadPODDEIMResults{I}{\outputdir/navier_stokes/pod_deim/ntrain_10_tol_1.0e-04/results.tex}
+\fi
+\ifquicktest
+    \newcommand{\PODDEIMResultsRow}[1]{%
+        \csname #1A\endcsname &
+        \csname #1C\endcsname &
+        \csname #1E\endcsname &
+        \csname #1G\endcsname &
+        \csname #1I\endcsname
+    }
+    \newcommand{\PODDEIMResultsRowSec}[1]{%
+        \csname #1A\endcsname s&
+        \csname #1C\endcsname s&
+        \csname #1E\endcsname s&
+        \csname #1G\endcsname s&
+        \csname #1I\endcsname s
+    }
+\else
+    \newcommand{\PODDEIMResultsRow}[1]{%
+        \csname #1A\endcsname &
+        \csname #1B\endcsname &
+        \csname #1C\endcsname &
+        \csname #1D\endcsname &
+        \csname #1E\endcsname &
+        \csname #1F\endcsname &
+        \csname #1G\endcsname &
+        \csname #1H\endcsname &
+        \csname #1I\endcsname
+    }
+    \newcommand{\PODDEIMResultsRowSec}[1]{%
+        \csname #1A\endcsname s&
+        \csname #1B\endcsname s&
+        \csname #1C\endcsname s&
+        \csname #1D\endcsname s&
+        \csname #1E\endcsname s&
+        \csname #1F\endcsname s&
+        \csname #1G\endcsname s&
+        \csname #1H\endcsname s&
+        \csname #1I\endcsname s
+    }
+\fi
 
 \begin{document}
 \begin{preview}
 	\resizebox{\columnwidth}{!}{%
+	    \ifquicktest
+	    \begin{tabular}{ll|rrrrr}
+	        \toprule
+	        \multicolumn{2}{l|}{Number of snapshots:} & 2 & 4 & 6 & 8 & 10 \\
+	    \else
 	    \begin{tabular}{ll|rrrrrrrrr}
 	        \toprule
 	        \multicolumn{2}{l|}{Number of snapshots:} & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+	    \fi
 	        \midrule
 	        \multicolumn{2}{l|}{RB dimension:} & \PODDEIMResultsRow{PODDEIMDimRB}\\
 	        \multicolumn{2}{l|}{Interpolation points:} & \PODDEIMResultsRow{PODDEIMNumEIDofs}\\

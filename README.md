@@ -154,7 +154,7 @@ Sourcing the `01_activate_env.bash` is thus _not_ required in this execution mod
 
 We support running coarse experiments with `QUICKTEST=1` to roughly reproduce the behaviour of the `code/` with lower compute requirements.
 
-> Note: this required around 2GB of memory and 1.5h of time on a consumer Notebook with a 12th Gen Intel(R) Core(TM) i7-12800H CPU.
+> Note: this required around 11GB of memory and 5.5h of time on a consumer Notebook with a 12th Gen Intel(R) Core(TM) i7-12800H CPU.
 
 - In [native mode](#native-execution):
 
