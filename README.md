@@ -173,12 +173,8 @@ We support running coarse experiments with `QUICKTEST=1` to roughly reproduce th
 
 This should leave you with `output/` and `figures/` that display a similar behaviour to the published ones.
 
-> Note that there are significant differences in some figures:
->
-> - figures/fig_dmd_evals_errors.pdf might not reproduce the eigenvalues
-> - figures/fig_solution_outputs.pdf suffers from the shorter `T=0.5` (as opposed to `T=8`)
->
-> Also note that running the quick tests will change the existing `output/` and `figures/` and add new files (due to changed filenames).
+> Note that running the quick tests will change the existing `output/` and `figures/` and add new files
+> (filenames depend on experiment setup).
 > To discard these changes and revert back to the reference state, use:
 >
 > - `git restore output figures`
